@@ -43,11 +43,13 @@ export function Login() {
         <h1 className="font-display text-2xl font-bold text-white">Log in</h1>
         {env.googleSignIn ? (
           <>
-            {/* A full navigation: edge-gateway redirects to Google, then lands the
+            {/* A full navigation through business-admin's /api (edge-gateway): the sign-in
+                must start on the host Google calls back to, because its state cookie
+                is host-only. edge-gateway redirects to Google, then lands the
                 user signed in on business-admin (or its /signup/google). */}
             <Button
               as="a"
-              href={`${env.edgeGatewayBaseUrl}/api/auth/google/start`}
+              href={`${env.businessAdminBaseUrl}/api/auth/google/start`}
               variant="secondary"
               className="mt-6 w-full gap-2"
             >
