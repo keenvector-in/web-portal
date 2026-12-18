@@ -12,12 +12,12 @@ const features = [
   {
     icon: Megaphone,
     title: "Multi-channel Campaigns",
-    description: "Plan and launch WhatsApp and email campaigns from a single wizard, with priority lanes built in.",
+    description: "Plan and launch WhatsApp and Instagram campaigns from one place.",
   },
   {
     icon: BarChart3,
-    title: "Analytics & Revenue Attribution",
-    description: "See exactly which message or campaign drove a payment — not just delivery rates.",
+    title: "Campaign Analytics",
+    description: "See how many messages of each campaign were sent, and for WhatsApp how many were delivered and read.",
   },
   {
     icon: PlugZap,
@@ -30,7 +30,7 @@ const steps = [
   { title: "Connect channels", description: "Link WhatsApp, Email and more in a guided onboarding flow." },
   { title: "Launch a campaign", description: "Send to a segment across every connected channel from one wizard." },
   { title: "Reply from one inbox", description: "Every conversation, every channel, in one place your team works from." },
-  { title: "Track revenue", description: "Attribute every rupee back to the message that drove it." },
+  { title: "Track delivery", description: "See what each campaign sent, delivered and got read on WhatsApp." },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -113,7 +113,7 @@ function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.6, ease }}
             >
-              Reach customers on WhatsApp, Instagram, SMS and Email — from one shared inbox, with team alerts on Slack, email, SMS or WhatsApp, plus campaigns and analytics built in.
+              Reach customers on WhatsApp, Instagram and Email (SMS coming soon) — from one shared inbox, with campaigns and analytics built in.
             </motion.p>
             <motion.div
               className="mt-8 flex flex-wrap items-center gap-3"
@@ -195,7 +195,7 @@ export function Home() {
       <section data-motion className="border-y border-white/5 bg-ink-900/40 py-20">
         <Reveal className="mx-auto max-w-2xl px-6 text-center">
           <h2 className="font-display text-3xl font-bold text-white">Everything you need to talk to customers</h2>
-          <p className="mt-3 text-ink-300">One platform for messaging and the numbers that prove it's working.</p>
+          <p className="mt-3 text-ink-300">One platform for messaging and the numbers behind it.</p>
         </Reveal>
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 px-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (

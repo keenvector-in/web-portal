@@ -10,26 +10,25 @@ const differentiators = [
   },
   {
     icon: Gauge,
-    title: "Revenue-first analytics",
-    body: "Delivery and open rates tell you a message arrived. KeenVector traces every reply and payment back to the campaign that caused it.",
+    title: "One inbox, every reply",
+    body: "Replies to a campaign land in the same shared inbox as every other conversation, so your team answers them in one place.",
   },
   {
     icon: Layers,
     title: "No engineering ticket required",
-    body: "Non-technical teams manage campaigns themselves. Developers get a real API, webhooks and SDKs when they need to go deeper.",
+    body: "Non-technical teams manage campaigns themselves. Developers get a real API and webhooks when they need to go deeper.",
   },
 ];
 
 const messagingPoints = [
   "One inbox and one template library across every connected channel",
-  "Priority lanes keep OTPs and transactional sends ahead of bulk campaigns",
   "Per-channel delivery receipts normalized into a single status model",
 ];
 
 const campaignPoints = [
   "Segment builder with live audience-size preview before you send",
-  "One wizard schedules a coordinated send across WhatsApp and email",
-  "Delivery, click and conversion tracked per campaign automatically",
+  "Schedule a campaign on WhatsApp or Instagram, paced so it stays within limits",
+  "Sent counted per campaign; delivered and read too on WhatsApp",
 ];
 
 export function Features() {
@@ -37,13 +36,13 @@ export function Features() {
     <>
       <Seo
         title="Features"
-        description="Messaging and the analytics to prove it's driving revenue — all in one platform."
+        description="WhatsApp, Instagram and email messaging, campaigns and their delivery numbers — all in one platform."
       />
 
       <div className="mx-auto max-w-3xl px-6 pt-16 text-center">
         <h1 className="font-display text-4xl font-bold tracking-tight text-white">Everything you need, one platform</h1>
         <p className="mt-3 text-ink-300">
-          Messaging and the analytics to prove it's driving revenue — not five disconnected
+          Messaging, campaigns and their delivery numbers — not five disconnected
           tools stitched together with spreadsheets.
         </p>
       </div>
@@ -55,8 +54,7 @@ export function Features() {
             <h2 className="mt-3 font-display text-2xl font-bold text-white">Multi-channel messaging</h2>
             <p className="mt-2 text-ink-300">
               Connect WhatsApp, Email and Instagram once — then use them
-              everywhere across campaigns. Priority lanes keep transactional
-              messages moving ahead of bulk sends.
+              everywhere across campaigns. SMS is coming soon.
             </p>
             <ul className="mt-4 space-y-2">
               {messagingPoints.map((p) => (
@@ -103,9 +101,8 @@ export function Features() {
               <Megaphone className="h-7 w-7 text-brand-400" />
               <h2 className="mt-3 font-display text-2xl font-bold text-white">Multi-channel campaigns</h2>
               <p className="mt-2 text-ink-300">
-                Segment your contacts and launch a coordinated send across WhatsApp and
-                email from a single wizard — with delivery, click and conversion tracking
-                built in.
+                Pick your contacts and launch a campaign on WhatsApp or Instagram —
+                with sent, delivered and read counts built in.
               </p>
               <ul className="mt-4 space-y-2">
                 {campaignPoints.map((p) => (
@@ -133,10 +130,10 @@ export function Features() {
             </Card>
             <Card>
               <BarChart3 className="h-7 w-7 text-brand-400" />
-              <h2 className="mt-3 text-xl font-bold text-white">Analytics & revenue attribution</h2>
+              <h2 className="mt-3 text-xl font-bold text-white">Campaign analytics</h2>
               <p className="mt-2 text-ink-300">
-                Go beyond delivery rates — see exactly which campaign drove a payment,
-                with conversion and ROI dashboards.
+                Every campaign shows how many messages were sent and, on WhatsApp,
+                how many were delivered and read.
               </p>
             </Card>
           </div>
