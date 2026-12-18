@@ -47,7 +47,6 @@ export const pricingPlans: PricingPlan[] = [
     featuresLead: "Everything in Growth, plus",
     users: "50 users",
     features: [
-      "Revenue attribution",
       "API & webhooks access",
       "Custom roles & permissions",
       "Single sign-on (SSO)",
@@ -101,7 +100,6 @@ export const comparisonGroups: { group: string; rows: { label: string; values: (
     rows: [
       { label: "Basic reports", values: [true, true, true, true] },
       { label: "Advanced reports", values: [false, true, true, true] },
-      { label: "Revenue attribution", values: [false, false, true, true] },
     ],
   },
   {

@@ -9,7 +9,7 @@ import { AtSign, BellRing, Hash, Mail, Megaphone, MessageCircle, MessageSquare, 
 const channels = [
   { id: "whatsapp", label: "WhatsApp", icon: MessageCircle, tone: "text-accent-400", ring: "ring-accent-400/30" },
   { id: "instagram", label: "Instagram", icon: AtSign, tone: "text-pink-400", ring: "ring-pink-400/30" },
-  { id: "sms", label: "SMS", icon: MessageSquare, tone: "text-sky-400", ring: "ring-sky-400/30" },
+  { id: "sms", label: "SMS (soon)", icon: MessageSquare, tone: "text-sky-400", ring: "ring-sky-400/30" },
   { id: "email", label: "Email", icon: Mail, tone: "text-amber-400", ring: "ring-amber-400/30" },
 ] as const;
 
