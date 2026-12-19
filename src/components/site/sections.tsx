@@ -18,12 +18,12 @@ const pad = "py-20 md:py-32";
 /* hero */
 export function Hero() {
   return (
-    <section className="bg-white pb-[72px] pt-28 md:pb-24 md:pt-36">
+    <section className="bg-white pb-[72px] pt-28 md:pb-24 md:pt-32">
       <Wrap className="grid items-center gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-16">
         <div>
-          <Display as="h1" size="xl" className="!text-[clamp(48px,7.4vw,112px)] !leading-[0.95]">Stop losing customers in your DMs.</Display>
-          <Lead className="mt-8">Every customer conversation from WhatsApp, Instagram, website chat and email in one inbox, with an AI assistant that answers when you can't.</Lead>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <Display as="h1" size="xl" className="!text-[clamp(44px,min(7.4vw,11vh),112px)] !leading-[0.95]">Stop losing customers in your DMs.</Display>
+          <Lead className="mt-6">Every customer conversation from WhatsApp, Instagram, website chat and email in one inbox, with an AI assistant that answers when you can't.</Lead>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Btn to="/register">Get started</Btn>
             <Btn kind="ghost" onClick={() => document.getElementById("product")?.scrollIntoView({ behavior: "smooth" })}>See the inbox</Btn>
           </div>

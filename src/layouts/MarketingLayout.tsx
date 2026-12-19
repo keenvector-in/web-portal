@@ -44,6 +44,8 @@ function Navbar() {
           <Link to="/login" className={`${link} ml-2`}>Log in</Link>
           <Btn to="/register" small>Get started</Btn>
         </div>
+        {/* phones: the sign-up button stays in the bar, not only behind the menu */}
+        <span className="md:hidden"><Btn to="/register" small>Get started</Btn></span>
         <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="grid h-11 w-11 place-items-center rounded-xl bg-kv-ground text-kv-ink md:hidden">
           <Menu size={20} />
         </button>
