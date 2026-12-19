@@ -132,11 +132,14 @@ export const ChannelDot = ({ ch, size = 22 }: { ch: Channel; size?: number }) =>
   )
 }
 
+// The KeenVector logo is kept exactly as it was before the restyle (mark, Inter Tight wordmark,
+// gradient "vector"): the page restyle never touches the logo.
+const LOGO_GRAD = 'linear-gradient(100deg, #2563EB 0%, #4F46E5 50%, #7C3AED 100%)'
 export const Logo = ({ light }: { light?: boolean }) => (
   <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, color: light ? '#fff' : C.text }}>
     <Box component="img" src="./logo-mark.svg" alt="" sx={{ width: 32, height: 32 }} />
-    <Typography component="span" sx={{ fontFamily: FONT.display, fontSize: 21, fontWeight: 800, letterSpacing: '-0.03em' }}>
-      keen<Box component="span" sx={{ color: light ? '#B9BAFF' : C.indigo }}>vector</Box>
+    <Typography component="span" sx={{ fontFamily: "'Inter Tight Variable', system-ui, sans-serif", fontSize: 21, fontWeight: 650, letterSpacing: '-0.03em' }}>
+      keen<Box component="span" sx={{ background: light ? 'linear-gradient(100deg, #60A5FA, #A78BFA)' : LOGO_GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>vector</Box>
     </Typography>
   </Box>
 )
