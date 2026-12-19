@@ -81,9 +81,9 @@ export function Privacy() {
         </p>
         <p>
           <strong>Service providers</strong> that host and run {site.name} for us: Amazon Web
-          Services (servers, databases, file storage, and email delivery, in the Mumbai region,
-          India) and Vercel (this website). They may use the data only to provide their services
-          to us.
+          Services (servers, databases, file storage, and email delivery, in the Sydney region,
+          Australia, so your data is stored outside India) and Vercel (this website). They may
+          use the data only to provide their services to us.
         </p>
         <p>
           <strong>Authorities</strong>, when the law requires it.
