@@ -14,7 +14,7 @@ export const site = {
     udyam: "UDYAM-GJ-09-0082566",
     location: "Gandhinagar, Gujarat 382041, India",
     // Bump when any legal page changes.
-    lastUpdated: "5 November 2026",
+    lastUpdated: "20 December 2026",
   },
 } as const;
 
