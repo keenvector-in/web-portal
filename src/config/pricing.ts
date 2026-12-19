@@ -1,117 +1,49 @@
-export const contactTiers = ["1,000", "2,500", "5,000", "10,000", ">10,000"] as const;
+// Plans shown on /pricing. Features list only what is live (kb/08-market claims rules, 2026-12-19
+// redesign): SSO, the uptime SLA, custom roles and Enterprise are left out until they exist.
+export const contactTiers = ["1,000", "2,500", "5,000", "10,000"] as const;
 export type ContactTier = (typeof contactTiers)[number];
 
 export interface PricingPlan {
   name: string;
-  /** Monthly price per contact tier; `null` means "talk to sales". */
-  prices: Record<ContactTier, number | null>;
+  /** Monthly price in rupees per contact tier. */
+  prices: Record<ContactTier, number>;
   tagline: string;
   featuresLead: string;
-  users: string;
   features: string[];
-  cta: string;
+  cta: "Start free trial" | "Talk to us";
+  featured?: boolean;
 }
 
 export const pricingPlans: PricingPlan[] = [
   {
     name: "Starter",
-    prices: { "1,000": 4999, "2,500": 6999, "5,000": 9999, "10,000": 14999, ">10,000": null },
-    tagline: "For small teams sending their first campaigns.",
+    prices: { "1,000": 4999, "2,500": 6999, "5,000": 9999, "10,000": 14999 },
+    tagline: "For a small team moving off one shared phone.",
     featuresLead: "Includes",
-    users: "5 users",
-    features: [
-      "Team & custom inboxes",
-      "Campaign wizard",
-      "Basic reports",
-      "Two-factor authentication (2FA)",
-    ],
+    features: ["5 users", "Shared inbox: WhatsApp, Instagram, website chat, email", "Leads and contacts", "Website builder"],
     cta: "Start free trial",
   },
   {
     name: "Growth",
-    prices: { "1,000": 12999, "2,500": 16999, "5,000": 22999, "10,000": 31999, ">10,000": null },
-    tagline: "For teams automating conversations across channels.",
+    prices: { "1,000": 12999, "2,500": 16999, "5,000": 22999, "10,000": 31999 },
+    tagline: "For teams that want replies to go out on their own.",
     featuresLead: "Everything in Starter, plus",
-    users: "15 users",
-    features: [
-      "WhatsApp Business API & Instagram DMs",
-      "AI reply assist",
-      "Priority email + chat support",
-    ],
+    features: ["15 users", "Auto-replies on Instagram and WhatsApp", "AI assistant trained on your documents", "WhatsApp template approval"],
     cta: "Start free trial",
+    featured: true,
   },
   {
     name: "Advanced",
-    prices: { "1,000": 24999, "2,500": 31999, "5,000": 41999, "10,000": 54999, ">10,000": null },
-    tagline: "For scaling businesses with security requirements.",
+    prices: { "1,000": 24999, "2,500": 31999, "5,000": 41999, "10,000": 54999 },
+    tagline: "For businesses connecting their own systems.",
     featuresLead: "Everything in Growth, plus",
-    users: "50 users",
-    features: [
-      "API & webhooks access",
-      "Custom roles & permissions",
-      "Single sign-on (SSO)",
-      "99.9% uptime SLA",
-    ],
-    cta: "Talk to sales",
-  },
-  {
-    name: "Enterprise",
-    prices: { "1,000": null, "2,500": null, "5,000": null, "10,000": null, ">10,000": null },
-    tagline: "For high-volume senders with custom needs.",
-    featuresLead: "Everything in Advanced, plus",
-    users: "Unlimited users",
-    features: [
-      "Dedicated customer success manager",
-      "Higher API rate limits",
-      "Custom contract & invoicing",
-    ],
-    cta: "Talk to sales",
+    features: ["50 users", "Message API with keys and idempotency", "Webhooks to your own endpoint"],
+    cta: "Talk to us",
   },
 ];
 
 /** Annual billing discount applied to the monthly list price. */
 export const ANNUAL_DISCOUNT = 0.2;
-
-export const comparisonGroups: { group: string; rows: { label: string; values: (boolean | string)[] }[] }[] = [
-  {
-    group: "Usage",
-    rows: [
-      { label: "Users", values: ["5", "15", "50", "Unlimited"] },
-      { label: "Messages / month", values: ["10,000", "1,00,000", "5,00,000", "Custom"] },
-    ],
-  },
-  {
-    group: "Channels",
-    rows: [
-      { label: "Email", values: [true, true, true, true] },
-      { label: "WhatsApp Business API", values: [false, true, true, true] },
-      { label: "Instagram DMs", values: [false, true, true, true] },
-    ],
-  },
-  {
-    group: "Automation",
-    rows: [
-      { label: "Campaign wizard", values: [true, true, true, true] },
-      { label: "AI reply assist", values: [false, true, true, true] },
-    ],
-  },
-  {
-    group: "Reporting",
-    rows: [
-      { label: "Basic reports", values: [true, true, true, true] },
-      { label: "Advanced reports", values: [false, true, true, true] },
-    ],
-  },
-  {
-    group: "Security & support",
-    rows: [
-      { label: "Two-factor authentication (2FA)", values: [true, true, true, true] },
-      { label: "Single sign-on (SSO)", values: [false, false, true, true] },
-      { label: "Uptime SLA", values: [false, false, "99.9%", "Custom"] },
-      { label: "Support", values: ["Email", "Priority Email + Chat", "+ Phone", "Dedicated CSM"] },
-    ],
-  },
-];
 
 /**
  * Pay-as-you-go message rates, drawn from the workspace's prepaid wallet. Must match
