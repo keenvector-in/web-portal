@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Box, TextField, Typography } from '@mui/material'
 import { AnimatePresence, motion } from 'motion/react'
 import { Bot, Check, Code2, Contact, LayoutTemplate, MessagesSquare, ShieldCheck, Sparkles, UserRound, Zap } from 'lucide-react'
-import { gsap, ScrollTrigger, scrollToId, useScrollScene } from './gsap'
-import { Badge, Btn, BrowserFrame, CHANNEL, ChannelDot, Display, Eyebrow, Lead, Mono, PhoneFrame, RevealLines, Scaled, SectionHead, Wrap, type Channel } from './ui'
+import { scrollToId, useScrollScene } from './gsap'
+import { Badge, Btn, BrowserFrame, CHANNEL, ChannelDot, Display, Eyebrow, Lead, Mono, PhoneFrame, Scaled, SectionHead, Wrap, type Channel } from './ui'
 import { AssistantMock, ChatPhone, IgPostPhone, InboxMock, LeadsMock, RulesMock, SITE_THEMES, TemplatesMock, THREADS, WebsiteMock } from './mocks'
 import { C, FONT, GRAD, GRAD_TEXT, SHADOW } from './tokens'
 
@@ -16,65 +16,31 @@ const DARK = { bgcolor: C.ink, color: '#fff' }
 
 /* ------------------------------------------------------------------ 1. hero */
 function Hero() {
-  const ref = useScrollScene<HTMLElement>(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    tl.from('.rl', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.1 }, 0.1)
-      .from('.hero-fade', { autoAlpha: 0, y: 22, duration: 0.8, stagger: 0.08 }, 0.5)
-      .from('.hero-inbox', { autoAlpha: 0, y: 40, scale: 0.96, duration: 1.1 }, 0.35)
-      .from('.hero-row', { autoAlpha: 0, x: (i) => (i % 2 ? 60 : -60), duration: 0.7, stagger: 0.14 }, 0.8)
-      .from('.hero-chip', { autoAlpha: 0, y: 16, scale: 0.9, duration: 0.7, stagger: 0.18, ease: 'back.out(1.6)' }, 1.4)
-    // parallax: the inbox drifts up, the chips faster, the glow lags
-    const st = { trigger: '.hero-sec', start: 'top top', end: 'bottom top', scrub: true }
-    gsap.to('.hero-visual', { yPercent: -12, ease: 'none', scrollTrigger: st })
-    gsap.to('.hero-chip-a', { y: -90, ease: 'none', scrollTrigger: st })
-    gsap.to('.hero-chip-b', { y: -150, ease: 'none', scrollTrigger: st })
-    gsap.to('.hero-glow', { yPercent: 25, ease: 'none', scrollTrigger: st })
-  })
   return (
-    <Box ref={ref} component="section" className="hero-sec" sx={{ ...DARK, position: 'relative', overflow: 'hidden', minHeight: '100svh', display: 'flex', alignItems: 'center', pt: { xs: 15, md: 14 }, pb: { xs: 10, md: 8 } }}>
-      <Box className="hero-glow" aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(50% 45% at 75% 35%, rgba(79,70,229,.45), transparent 70%), radial-gradient(35% 35% at 20% 80%, rgba(20,184,166,.18), transparent 70%)' }} />
-      <Box aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: 'linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)', backgroundSize: '56px 56px', maskImage: 'radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%)' }} />
-      <Wrap sx={{ position: 'relative' }}>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.05fr .95fr' }, gap: { xs: 7, md: 6 }, alignItems: 'center' }}>
+    <Box component="section" sx={{ bgcolor: '#fff', pt: { xs: 14, md: 18 }, pb: { xs: 9, md: 12 } }}>
+      <Wrap>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.1fr .9fr' }, gap: { xs: 7, md: 8 }, alignItems: 'center' }}>
           <Box>
-            <Box className="hero-fade" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.5, py: 0.75, mb: 3.5, borderRadius: 99, border: `1px solid ${C.lineDark}`, bgcolor: 'rgba(255,255,255,.04)', fontSize: 13.5, color: 'rgba(226,232,255,.85)' }}>
-              {(['whatsapp', 'instagram', 'web', 'email'] as Channel[]).map((c) => <ChannelDot key={c} ch={c} size={18} />)}
-              <span style={{ marginLeft: 4 }}>WhatsApp · Instagram · Website chat · Email</span>
-            </Box>
-            <RevealLines light lines={['Stop losing', 'customers in', <Box key="g" component="span" sx={GRAD_TEXT}>your DMs.</Box>]} />
-            <Lead light sx={{ mt: 4 }}><span className="hero-fade" style={{ display: 'block' }}>Every customer conversation in one inbox, with an AI assistant that answers when you can't.</span></Lead>
-            <Box className="hero-fade" sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: 5 }}>
+            <Display component="h1" size="xl" sx={{ fontSize: 'clamp(48px, 7.4vw, 112px)', lineHeight: 0.95 }}>Stop losing customers in your DMs.</Display>
+            <Lead sx={{ mt: 4 }}>Every customer conversation from WhatsApp, Instagram, website chat and email in one inbox, with an AI assistant that answers when you can't.</Lead>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: 5 }}>
               <Btn href="#/">Get started</Btn>
-              <Btn kind="ghostLight" arrow={false} onClick={() => scrollToId('product')}>See the inbox</Btn>
+              <Btn kind="ghost" onClick={() => scrollToId('product')}>See the inbox</Btn>
             </Box>
-            <Box className="hero-fade" sx={{ display: 'flex', flexWrap: 'wrap', gap: { xs: 1.5, md: 3 }, mt: 5, fontSize: 14, color: 'rgba(226,232,255,.7)' }}>
-              {['Sign up with Google or Facebook', 'Auto-replies on Instagram and WhatsApp', 'Meta Tech Provider'].map((t) => <Box key={t} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}><Check size={16} color={C.teal} />{t}</Box>)}
-            </Box>
+            <Box sx={{ mt: 4, fontSize: 15, color: C.muted, maxWidth: 560, lineHeight: 1.6 }}>Sign up with Google or Facebook. Auto-replies on Instagram and WhatsApp. KeenVector is a Meta Tech Provider.</Box>
           </Box>
-          <Box className="hero-visual" sx={{ position: 'relative', maxWidth: 520, mx: 'auto', width: '100%' }}>
-            <Box className="hero-inbox" sx={{ borderRadius: '22px', bgcolor: 'rgba(17,20,42,.8)', border: `1px solid ${C.lineDark}`, backdropFilter: 'blur(14px)', boxShadow: SHADOW.glow, p: 1.5 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1.5, py: 1.25 }}>
-                <b style={{ fontSize: 15 }}>Inbox</b><Badge tone="dark">4 channels · 1 inbox</Badge>
-              </Box>
-              {THREADS.slice(0, 5).map((t) => (
-                <Box key={t.who} className="hero-row" sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 1.5, borderRadius: '14px', '&:first-of-type': {}, ':hover': { bgcolor: 'rgba(255,255,255,.04)' } }}>
-                  <ChannelDot ch={t.ch} size={34} />
-                  <Box sx={{ flex: 1, minWidth: 0 }}>
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between' }}><b style={{ fontSize: 14.5 }}>{t.who}</b><span style={{ fontSize: 12, color: 'rgba(226,232,255,.5)' }}>{t.time}</span></Box>
-                    <Box sx={{ fontSize: 13.5, color: 'rgba(226,232,255,.6)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.last}</Box>
-                  </Box>
-                  {t.unread ? <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: C.teal }} /> : null}
+          <Box sx={{ border: `1px solid ${C.line}`, borderRadius: '18px', p: 1, bgcolor: '#fff' }}>
+            <Box sx={{ px: 1.5, pt: 1.25, pb: 1, fontWeight: 700, fontSize: 15 }}>Inbox</Box>
+            {THREADS.slice(0, 5).map((t) => (
+              <Box key={t.who} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 1.5, py: 1.4, borderTop: `1px solid ${C.line}` }}>
+                <ChannelDot ch={t.ch} size={32} />
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}><b style={{ fontSize: 14.5 }}>{t.who}</b><span style={{ fontSize: 12.5, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{t.time}</span></Box>
+                  <Box sx={{ fontSize: 14, color: C.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.last}</Box>
                 </Box>
-              ))}
-            </Box>
-            <Box className="hero-chip hero-chip-a" sx={{ position: 'absolute', left: { xs: -6, md: -56 }, top: { xs: -34, md: -38 }, display: 'flex', alignItems: 'center', gap: 1.25, px: 1.75, py: 1.25, borderRadius: '14px', bgcolor: '#fff', color: C.text, boxShadow: SHADOW.float, fontSize: 13 }}>
-              <Box sx={{ width: 30, height: 30, borderRadius: '9px', background: GRAD, display: 'grid', placeItems: 'center' }}><Sparkles size={16} color="#fff" /></Box>
-              <Box><b>Assistant replied</b><Box sx={{ color: C.muted }}>11:42 pm · website chat</Box></Box>
-            </Box>
-            <Box className="hero-chip hero-chip-b" sx={{ position: 'absolute', right: { xs: -6, md: -40 }, bottom: { xs: -30, md: '-6%' }, display: 'flex', alignItems: 'center', gap: 1.25, px: 1.75, py: 1.25, borderRadius: '14px', bgcolor: '#fff', color: C.text, boxShadow: SHADOW.float, fontSize: 13 }}>
-              <Box sx={{ width: 30, height: 30, borderRadius: '9px', bgcolor: '#CCFBF1', display: 'grid', placeItems: 'center' }}><UserRound size={16} color="#0F766E" /></Box>
-              <Box><b>New lead saved</b><Box sx={{ color: C.muted }}>Ananya · from your website</Box></Box>
-            </Box>
+                {t.unread ? <Box aria-label="Unread" sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: C.indigo, flex: 'none' }} /> : null}
+              </Box>
+            ))}
           </Box>
         </Box>
       </Wrap>
@@ -84,18 +50,16 @@ function Hero() {
 
 /* ------------------------------------------------------------------ 2. channel strip */
 function Channels() {
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.ch-item', { y: 24, autoAlpha: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.ch-row', start: 'top 90%' } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
-    <Box ref={ref} component="section" sx={{ ...DARK, borderTop: `1px solid ${C.lineDark}`, py: 4 }}>
+    <Box ref={ref} component="section" sx={{ bgcolor: '#fff', borderTop: `1px solid ${C.line}`, py: 4 }}>
       <Wrap>
         <Box className="ch-row" sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: { xs: 2, md: 5 } }}>
-          <Mono sx={{ color: 'rgba(226,232,255,.5)', fontSize: 12.5, letterSpacing: '.08em', textTransform: 'uppercase' }}>Connected today</Mono>
+          <Box sx={{ color: C.muted, fontSize: 15 }}>Connected today</Box>
           {(['whatsapp', 'instagram', 'web', 'email'] as Channel[]).map((c) => (
             <Box key={c} className="ch-item" sx={{ display: 'flex', alignItems: 'center', gap: 1, fontWeight: 600, fontSize: 16 }}><ChannelDot ch={c} size={26} />{CHANNEL[c].label}</Box>
           ))}
-          <Box className="ch-item" sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'rgba(226,232,255,.45)', fontWeight: 600, fontSize: 16 }}>SMS <Badge tone="grey">coming soon</Badge></Box>
+          <Box className="ch-item" sx={{ display: 'flex', alignItems: 'center', gap: 1, color: C.muted, fontWeight: 600, fontSize: 16 }}>SMS <Badge tone="grey">coming soon</Badge></Box>
         </Box>
       </Wrap>
     </Box>
@@ -111,53 +75,20 @@ const CHAPTERS: { id: string; I: typeof MessagesSquare; eyebrow: string; title: 
 ]
 
 function ProductStory() {
-  const root = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(0)
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia(root)
-    // The frame is CSS sticky (native scroll, no pin-spacer); a chapter crossing the middle swaps the screen.
-    // This runs under reduced motion too: the screen still changes, only without the crossfade.
-    mm.add({ desktop: '(min-width: 900px)', motion: '(prefers-reduced-motion: no-preference)' }, (ctx) => {
-      const { desktop, motion } = ctx.conditions as { desktop: boolean; motion: boolean }
-      if (!desktop) return
-      gsap.utils.toArray<HTMLElement>('.ps-ch').forEach((el, i) => ScrollTrigger.create({ trigger: el, start: 'top center', end: 'bottom center', onToggle: (s) => s.isActive && setActive(i) }))
-      if (!motion) return
-      gsap.fromTo('.ps-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.ps-chapters', start: 'top center', end: 'bottom center', scrub: true } })
-      gsap.fromTo('.ps-stage-in', { scale: 0.9, rotateX: 10, y: 40 }, { scale: 1, rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top 15%', scrub: true } })
-    })
-    return () => mm.revert()
-  }, [])
-  const frame = (c: (typeof CHAPTERS)[number], i: number, stacked: boolean) => (
-    <Box key={c.id} aria-hidden={stacked && i !== active ? true : undefined} sx={stacked ? { position: i === 0 ? 'relative' : 'absolute', inset: 0, opacity: i === active ? 1 : 0, transform: i === active ? 'none' : `translateY(${i < active ? -4 : 4}%) scale(.97)`, transition: 'opacity .6s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1)', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } } : {}}>
-      <BrowserFrame url={c.url}><Scaled w={1200} h={760}>{c.screen}</Scaled></BrowserFrame>
-    </Box>
-  )
   return (
-    <Box ref={root} component="section" id="product" sx={{ py: { xs: 10, md: 16 } }}>
+    <Box component="section" id="product" sx={{ py: { xs: 10, md: 16 }, bgcolor: C.bg }}>
       <Wrap>
-        <SectionHead center eyebrow="The product" title={<>Everything a chat-first business <Box component="span" sx={GRAD_TEXT}>runs on.</Box></>} text="Four things, one login. Scroll through them." />
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '.75fr 1.25fr' }, gap: { xs: 4, md: 8 } }}>
-          <Box className="ps-chapters" sx={{ position: 'relative', pl: { md: 4 } }}>
-            <Box aria-hidden sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', left: 0, top: '12vh', bottom: '12vh', width: 2, bgcolor: C.line, borderRadius: 1 }}>
-              <Box className="ps-fill" sx={{ position: 'absolute', inset: 0, background: GRAD, transformOrigin: 'top', transform: 'scaleY(0)', borderRadius: 1, '@media (prefers-reduced-motion: reduce)': { transform: 'none' } }} />
+        <SectionHead eyebrow="The product" title="Everything a chat-first business runs on." text="Four things, one login." />
+        {CHAPTERS.map((c, i) => (
+          <Box key={c.id} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '.7fr 1.3fr' }, gap: { xs: 3, md: 7 }, alignItems: 'start', py: { xs: 5, md: 7 }, borderTop: `1px solid ${i ? C.line : C.text}` }}>
+            <Box>
+              <Eyebrow>{c.eyebrow}</Eyebrow>
+              <Display size="md" component="h3">{c.title}</Display>
+              <Lead sx={{ mt: 2, fontSize: { xs: 16, md: 17 } }}>{c.text}</Lead>
             </Box>
-            {CHAPTERS.map((c, i) => (
-              <Box key={c.id} className="ps-ch" sx={{ minHeight: { md: '78vh' }, display: 'flex', flexDirection: 'column', justifyContent: 'center', mb: { xs: 8, md: 0 }, opacity: { md: i === active ? 1 : 0.35 }, transition: 'opacity .5s' }}>
-                <Box sx={{ width: 44, height: 44, borderRadius: '12px', display: 'grid', placeItems: 'center', bgcolor: C.indigoSoft, color: C.indigo, mb: 2.5 }}><c.I size={22} /></Box>
-                <Eyebrow>{c.eyebrow}</Eyebrow>
-                <Display size="md" component="h3">{c.title}</Display>
-                <Lead sx={{ mt: 2, fontSize: { xs: 16, md: 17 } }}>{c.text}</Lead>
-                <Box sx={{ display: { xs: 'block', md: 'none' }, mt: 4 }}>{frame(c, i, false)}</Box>
-              </Box>
-            ))}
+            <BrowserFrame url={c.url}><Scaled w={1200} h={760}>{c.screen}</Scaled></BrowserFrame>
           </Box>
-          <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'sticky', top: 'calc(50vh - 250px)', alignSelf: 'start', mt: '12vh', perspective: '1400px' }}>
-            <Box className="ps-stage-in" sx={{ position: 'relative', transformOrigin: '50% 100%' }}>{CHAPTERS.map((c, i) => frame(c, i, true))}</Box>
-            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1, mt: 3 }}>
-              {CHAPTERS.map((c, i) => <Box key={c.id} sx={{ height: 6, width: i === active ? 26 : 6, borderRadius: 3, bgcolor: i === active ? C.indigo : C.line, transition: 'width .4s, background-color .4s' }} />)}
-            </Box>
-          </Box>
-        </Box>
+        ))}
       </Wrap>
     </Box>
   )
@@ -172,22 +103,10 @@ const OUT = [
 ]
 const HUB = { x: 500, y: 220 }
 function Flow() {
-  const ref = useScrollScene<HTMLElement>(({ desktop }) => {
-    if (!desktop) {
-      gsap.from('.fl-m', { x: -24, autoAlpha: 0, stagger: 0.1, duration: 0.6, scrollTrigger: { trigger: '.fl-mobile', start: 'top 80%' } })
-      return
-    }
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.fl-svg', start: 'top 75%', end: 'center 45%', scrub: 0.6 } })
-    tl.from('.fl-in', { autoAlpha: 0, x: -30, stagger: 0.08, duration: 0.3 })
-      .fromTo('.fl-path-in', { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.06, duration: 0.6 }, '<0.1')
-      .from('.fl-hub', { scale: 0.6, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.35 }, '-=0.15')
-      .fromTo('.fl-path-out', { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.08, duration: 0.5 })
-      .from('.fl-out', { autoAlpha: 0, x: 30, stagger: 0.1, duration: 0.3 }, '<0.2')
-  })
+  const ref = useScrollScene<HTMLElement>()
   const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2} ${y2}`
   return (
     <Box ref={ref} component="section" sx={{ ...DARK, py: { xs: 10, md: 16 }, position: 'relative', overflow: 'hidden' }}>
-      <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'radial-gradient(40% 50% at 50% 50%, rgba(79,70,229,.25), transparent 70%)' }} />
       <Wrap sx={{ position: 'relative' }}>
         <SectionHead light center eyebrow="How it fits together" title="Every message lands in one place." text="Customers write wherever they like. You see one conversation per person, and nothing slips through." />
         <Box component="svg" className="fl-svg" viewBox="0 0 1000 440" role="img" aria-label="Messages from WhatsApp, Instagram, website chat and email flow into one KeenVector inbox, where the assistant answers, your team replies and the contact is saved" sx={{ display: { xs: 'none', md: 'block' }, width: '100%', height: 'auto', overflow: 'visible' }}>
@@ -239,12 +158,7 @@ const AUTO: { id: string; ch: Channel; tab: string; title: string; text: string;
 ]
 export function AutoReplies({ dark }: { dark?: boolean }) {
   const [k, setK] = useState(0)
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.ar-tab', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.ar-tabs', start: 'top 85%' } })
-    gsap.from('.ar-phone', { y: 80, rotate: -4, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.ar-phone', start: 'top 90%' } })
-    gsap.from('.ar-rules', { clipPath: 'inset(10% 6% 90% 6% round 24px)', duration: 1.3, ease: 'power4.inOut', scrollTrigger: { trigger: '.ar-rules', start: 'top 85%' } })
-    gsap.from('.ar-rules .rl-step', { x: 30, autoAlpha: 0, stagger: 0.12, duration: 0.6, delay: 0.6, scrollTrigger: { trigger: '.ar-rules', start: 'top 85%' } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   const a = AUTO[k]
   const fg = dark ? '#fff' : C.text
   return (
@@ -257,7 +171,7 @@ export function AutoReplies({ dark }: { dark?: boolean }) {
               <Box key={t.id} className="ar-tab" component="button" type="button" role="tab" aria-selected={i === k} onClick={() => setK(i)} sx={{ position: 'relative', textAlign: 'left', font: 'inherit', color: fg, cursor: 'pointer', p: { xs: 2.5, md: 3 }, borderRadius: '20px', border: `1px solid ${dark ? C.lineDark : C.line}`, bgcolor: 'transparent', transition: 'border-color .3s', '&:hover': { borderColor: dark ? 'rgba(255,255,255,.25)' : '#C7D2FE' } }}>
                 {i === k && <motion.span layoutId="ar-active" transition={{ type: 'spring', stiffness: 380, damping: 34 }} style={{ position: 'absolute', inset: -1, borderRadius: 20, border: `2px solid ${C.indigo}`, background: dark ? 'rgba(79,70,229,.12)' : C.indigoSoft }} />}
                 <Box sx={{ position: 'relative' }}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 1 }}><ChannelDot ch={t.ch} size={26} /><Mono sx={{ fontSize: 12.5, letterSpacing: '.06em', textTransform: 'uppercase', opacity: 0.7 }}>{t.tab}</Mono></Box>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 1 }}><ChannelDot ch={t.ch} size={26} /><Mono sx={{ fontSize: 12.5, opacity: 0.7 }}>{t.tab}</Mono></Box>
                   <Typography sx={{ fontFamily: FONT.display, fontWeight: 650, fontSize: { xs: 21, md: 24 }, letterSpacing: '-0.03em', lineHeight: 1.15 }}>{t.title}</Typography>
                   <Typography sx={{ mt: 1, fontSize: 15.5, lineHeight: 1.6, color: dark ? 'rgba(226,232,255,.7)' : C.muted }}>{t.text}</Typography>
                 </Box>
@@ -284,9 +198,7 @@ export function AutoReplies({ dark }: { dark?: boolean }) {
 
 /* ------------------------------------------------------------------ 4c. Meta Tech Provider (words only: no Meta logo, no badge) */
 export function TechProvider() {
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.tp-in > *', { y: 30, autoAlpha: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.tp-in', start: 'top 80%' } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
     <Box ref={ref} component="section" sx={{ ...DARK, py: { xs: 9, md: 12 }, borderTop: `1px solid ${C.lineDark}`, borderBottom: `1px solid ${C.lineDark}` }}>
       <Wrap>
@@ -315,25 +227,7 @@ export const USES: { kind: string; biz: string; ch: Channel; uses: string; msgs:
   { kind: 'Local shops', biz: 'Mehta Electricals', ch: 'email', uses: 'Email and WhatsApp orders in one place', msgs: [{ t: 'Need 20 LED panels for our office. Quote?' }, { me: true, t: 'Sending a quote today, with delivery on Friday.' }] }
 ]
 function UseCases() {
-  const ref = useScrollScene<HTMLElement>(({ desktop, root }) => {
-    if (!desktop) return
-    // Section grows by the row's overflow; its content is CSS sticky, so there is no pin-spacer and no
-    // position:fixed swap. Vertical scroll then moves the row sideways.
-    const view = root.querySelector<HTMLElement>('.uc-view')!
-    const track = root.querySelector<HTMLElement>('.uc-track')!
-    const dist = () => Math.max(0, track.offsetWidth - view.clientWidth)
-    const size = () => { root.style.height = `${window.innerHeight + dist()}px` }
-    root.classList.add('is-sticky')
-    size()
-    ScrollTrigger.addEventListener('refreshInit', size)
-    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
-    gsap.utils.toArray<HTMLElement>('.uc-phone').forEach((el, i) => gsap.fromTo(el, { y: i % 2 ? 30 : -30 }, { y: i % 2 ? -30 : 30, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true } }))
-    return () => {
-      ScrollTrigger.removeEventListener('refreshInit', size)
-      root.classList.remove('is-sticky')
-      root.style.height = ''
-    }
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
     <Box ref={ref} component="section" id="use-cases" sx={{ bgcolor: '#EEF0F8', overflow: 'clip', '&.is-sticky .uc-sticky': { position: 'sticky', top: 0, height: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', py: 0, pt: 10 }, '&.is-sticky .uc-view': { overflow: 'hidden' } }}>
       <Box className="uc-sticky" sx={{ py: { xs: 10, md: 14 }, boxSizing: 'border-box' }}>
@@ -347,7 +241,7 @@ function UseCases() {
                   <ChannelDot ch={u.ch} size={28} />
                   <Typography sx={{ fontFamily: FONT.display, fontWeight: 650, fontSize: 24, letterSpacing: '-0.03em', mt: 1.5, lineHeight: 1.1 }}>{u.kind}</Typography>
                   <Typography sx={{ color: C.muted, fontSize: 14.5, mt: 1, lineHeight: 1.5 }}>{u.uses}</Typography>
-                  <Typography sx={{ color: C.muted, fontSize: 12, mt: 1.5, fontFamily: FONT.mono }}>Example: {u.biz}</Typography>
+                  <Typography sx={{ color: C.muted, fontSize: 12, mt: 1.5 }}>Example: {u.biz}</Typography>
                 </Box>
               </Box>
             ))}
@@ -363,10 +257,7 @@ export function WebsiteBuilder() {
   const [name, setName] = useState('')
   const [k, setK] = useState(0)
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28) || 'your-business'
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.wb-frame', { clipPath: 'inset(8% 8% 92% 8% round 24px)', duration: 1.3, ease: 'power4.inOut', scrollTrigger: { trigger: '.wb-frame', start: 'top 80%' } })
-    gsap.from('.wb-ctl > *', { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.7, scrollTrigger: { trigger: '.wb-ctl', start: 'top 85%' } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
     <Box ref={ref} component="section" id="website" sx={{ py: { xs: 10, md: 16 } }}>
       <Wrap>
@@ -411,10 +302,7 @@ const CODE: [string, string][] = [
   ['ok', '{ "id": "msg_01J…", "status": "QUEUED" }']
 ]
 export function Developers() {
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.dv-line', { autoAlpha: 0, x: -12, stagger: 0.06, duration: 0.4, ease: 'power2.out', scrollTrigger: { trigger: '.dv-code', start: 'top 75%' } })
-    gsap.from('.dv-copy > *', { y: 30, autoAlpha: 0, stagger: 0.1, duration: 0.8, scrollTrigger: { trigger: '.dv-copy', start: 'top 80%' } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   const color = { c: 'rgba(226,232,255,.4)', k: '#A5B4FC', ok: '#5EEAD4', '': '#E2E8FF' }
   return (
     <Box ref={ref} component="section" id="developers" sx={{ ...DARK, py: { xs: 10, md: 16 } }}>
@@ -446,21 +334,18 @@ const STEPS = [
   { t: 'Reply from one inbox', s: 'Invite your team. Add the assistant to your website.' }
 ]
 export function Steps() {
-  const ref = useScrollScene<HTMLElement>(({ desktop }) => {
-    gsap.from('.st-step', { y: 40, autoAlpha: 0, stagger: 0.15, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.st-steps', start: 'top 75%' } })
-    gsap.fromTo('.st-line', { [desktop ? 'scaleX' : 'scaleY']: 0 }, { [desktop ? 'scaleX' : 'scaleY']: 1, ease: 'none', scrollTrigger: { trigger: '.st-steps', start: 'top 70%', end: 'bottom 55%', scrub: true } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
     <Box ref={ref} component="section" sx={{ py: { xs: 10, md: 16 }, bgcolor: '#fff' }}>
       <Wrap>
         <SectionHead center eyebrow="Getting started" title="Set up in an afternoon." text="No developer needed for the inbox, the assistant or the website." />
         <Box className="st-steps" sx={{ position: 'relative', display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(4, 1fr)' }, gap: { xs: 5, md: 4 }, pl: { xs: 6, md: 0 }, pt: { md: 6 } }}>
           <Box aria-hidden sx={{ position: 'absolute', bgcolor: C.line, left: { xs: 17, md: 0 }, top: { xs: 0, md: 17 }, bottom: { xs: 0, md: 'auto' }, width: { xs: 2, md: '100%' }, height: { md: 2 } }}>
-            <Box className="st-line" sx={{ position: 'absolute', inset: 0, background: GRAD, transformOrigin: { xs: 'top', md: 'left' }, '@media (prefers-reduced-motion: no-preference)': { transform: { xs: 'scaleY(0)', md: 'scaleX(0)' } } }} />
+            <Box className="st-line" sx={{ position: 'absolute', inset: 0, background: GRAD, transformOrigin: { xs: 'top', md: 'left' } }} />
           </Box>
           {STEPS.map((s, i) => (
             <Box key={s.t} className="st-step" sx={{ position: 'relative' }}>
-              <Box sx={{ position: { xs: 'absolute', md: 'relative' }, left: { xs: -55, md: 0 }, top: 0, width: 36, height: 36, borderRadius: '50%', background: GRAD, color: '#fff', display: 'grid', placeItems: 'center', fontFamily: FONT.mono, fontSize: 13, fontWeight: 600, mt: { md: -6 }, mb: { md: 3 }, boxShadow: '0 0 0 6px #fff' }}>0{i + 1}</Box>
+              <Box sx={{ position: { xs: 'absolute', md: 'relative' }, left: { xs: -55, md: 0 }, top: 0, width: 36, height: 36, borderRadius: '50%', background: GRAD, color: '#fff', display: 'grid', placeItems: 'center', fontSize: 14, fontWeight: 600, mt: { md: -6 }, mb: { md: 3 }, boxShadow: '0 0 0 6px #fff' }}>0{i + 1}</Box>
               <Typography sx={{ fontFamily: FONT.display, fontWeight: 650, fontSize: 22, letterSpacing: '-0.03em', mb: 1 }}>{s.t}</Typography>
               <Typography sx={{ color: C.muted, lineHeight: 1.6 }}>{s.s}</Typography>
             </Box>
@@ -473,15 +358,11 @@ export function Steps() {
 
 /* ------------------------------------------------------------------ 9. final CTA */
 export function FinalCta() {
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.cta-card', { scale: 0.92, autoAlpha: 0, y: 60, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.cta-card', start: 'top 85%' } })
-    gsap.to('.cta-glow', { xPercent: 20, ease: 'none', scrollTrigger: { trigger: '.cta-card', start: 'top bottom', end: 'bottom top', scrub: true } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
     <Box ref={ref} component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: '#fff' }}>
       <Wrap>
         <Box className="cta-card" sx={{ ...DARK, position: 'relative', overflow: 'hidden', borderRadius: { xs: '28px', md: '40px' }, px: { xs: 3, md: 10 }, py: { xs: 8, md: 12 }, textAlign: 'center' }}>
-          <Box className="cta-glow" aria-hidden sx={{ position: 'absolute', inset: '-20%', background: 'radial-gradient(40% 50% at 30% 50%, rgba(37,99,235,.5), transparent 70%), radial-gradient(35% 45% at 70% 50%, rgba(124,58,237,.5), transparent 70%)' }} />
           <Box sx={{ position: 'relative' }}>
             <Display light size="lg" sx={{ maxWidth: 820, mx: 'auto' }}>Every conversation, one inbox. Starting today.</Display>
             <Lead light sx={{ mt: 3, mx: 'auto' }}>Sign up with Google or Facebook and connect WhatsApp in the same sitting.</Lead>

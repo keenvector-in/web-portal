@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Box, Typography } from '@mui/material'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
-import { ScrollTrigger, scrollToTop, useSmoothScroll } from './gsap'
+import { ScrollTrigger, scrollToTop } from './gsap'
 import { C, FONT } from './tokens'
 import { Btn, Logo, Wrap } from './ui'
 
@@ -32,18 +32,18 @@ function Nav() {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [])
-  const link = { font: 'inherit', fontSize: 14.5, fontWeight: 500, color: 'rgba(226,232,255,.8)', bgcolor: 'transparent', border: 0, cursor: 'pointer', textDecoration: 'none', px: 1.5, py: 1, borderRadius: 2, '&:hover': { color: '#fff', bgcolor: 'rgba(255,255,255,.06)' } }
+  const link = { font: 'inherit', fontSize: 14.5, fontWeight: 500, color: C.muted, bgcolor: 'transparent', border: 0, cursor: 'pointer', textDecoration: 'none', px: 1.5, py: 1, borderRadius: 2, '&:hover': { color: C.text, bgcolor: 'rgba(18,19,23,255,.06)' } }
   return (
-    <Box component="header" sx={{ position: 'fixed', top: { xs: 10, md: 14 }, left: 0, right: 0, zIndex: 50, display: 'flex', justifyContent: 'center', px: 1.5, pointerEvents: 'none' }}>
-      <Box component="nav" aria-label="Main" sx={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 1, width: '100%', maxWidth: scrolled ? 980 : 1160, height: 60, pl: 2, pr: 1, borderRadius: '18px', bgcolor: 'rgba(10,12,27,.72)', backdropFilter: 'blur(18px) saturate(160%)', border: `1px solid ${C.lineDark}`, boxShadow: scrolled ? '0 20px 50px -20px rgba(0,0,0,.5)' : 'none', transition: 'max-width .45s cubic-bezier(.22,1,.36,1), box-shadow .3s' }}>
-        <Box component={Link} to="/" aria-label="KeenVector home" sx={{ textDecoration: 'none' }}><Logo light /></Box>
+    <Box component="header" sx={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, bgcolor: '#fff', borderBottom: `1px solid ${scrolled ? C.line : 'transparent'}` }}>
+      <Box component="nav" aria-label="Main" sx={{ display: 'flex', alignItems: 'center', gap: 1, maxWidth: 1240, mx: 'auto', boxSizing: 'border-box', height: 68, px: { xs: 2.5, md: 5 } }}>
+        <Box component={Link} to="/" aria-label="KeenVector home" sx={{ textDecoration: 'none' }}><Logo /></Box>
         <Box sx={{ flex: 1 }} />
         <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.25 }}>
-          {NAV.map((p) => <Box key={p.to} component={Link} to={p.to} aria-current={pathname === p.to ? 'page' : undefined} sx={{ ...link, ...(pathname === p.to ? { color: '#fff', bgcolor: 'rgba(255,255,255,.08)' } : {}) }}>{p.label}</Box>)}
+          {NAV.map((p) => <Box key={p.to} component={Link} to={p.to} aria-current={pathname === p.to ? 'page' : undefined} sx={{ ...link, ...(pathname === p.to ? { color: C.text, fontWeight: 650 } : {}) }}>{p.label}</Box>)}
           <Box component="a" href="#/" sx={{ ...link, ml: 1 }}>Log in</Box>
           <Btn href="#/" small>Get started</Btn>
         </Box>
-        <Box component="button" aria-label="Open menu" onClick={() => setDrawer(true)} sx={{ display: { xs: 'grid', md: 'none' }, placeItems: 'center', width: 44, height: 44, border: 0, borderRadius: '12px', bgcolor: 'rgba(255,255,255,.08)', color: '#fff', cursor: 'pointer' }}><Menu size={20} /></Box>
+        <Box component="button" aria-label="Open menu" onClick={() => setDrawer(true)} sx={{ display: { xs: 'grid', md: 'none' }, placeItems: 'center', width: 44, height: 44, border: 0, borderRadius: '12px', bgcolor: C.bg, color: C.text, cursor: 'pointer' }}><Menu size={20} /></Box>
       </Box>
       <AnimatePresence>
         {drawer && (
@@ -91,7 +91,6 @@ function Footer() {
 
 export function Shell() {
   const { pathname } = useLocation()
-  useSmoothScroll()
   useEffect(() => {
     scrollToTop()
     const t = setTimeout(() => ScrollTrigger.refresh(), 120)

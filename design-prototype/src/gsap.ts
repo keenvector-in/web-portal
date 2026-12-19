@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -10,25 +10,10 @@ export { gsap, ScrollTrigger }
 // Fonts change line breaks after first paint; re-measure every trigger once they are in.
 if (typeof document !== 'undefined' && document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh())
 
-/**
- * Runs `build` inside a scoped gsap.matchMedia. Nothing is built under prefers-reduced-motion, so
- * every section renders in its final, readable state. `desktop` is true from 900px up: sticky
- * storytelling and the horizontal row only run there. Reverted (tweens, triggers, inline styles)
- * on unmount.
- */
-export function useScrollScene<T extends HTMLElement>(build: (o: { desktop: boolean; root: T }) => void | (() => void)) {
-  const ref = useRef<T>(null)
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia(ref.current!)
-    mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 900px)' }, (ctx) => {
-      const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean }
-      if (!motion) return
-      return build({ desktop, root: ref.current! })
-    })
-    return () => mm.revert()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  return ref
+/** A ref for a section root. Restyle 2026-12-19: the site has no scroll-built motion, so sections
+ * render in their final state; this stays only so section markup keeps its ref. */
+export function useScrollScene<T extends HTMLElement>() {
+  return useRef<T>(null)
 }
 
 let lenis: Lenis | null = null

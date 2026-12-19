@@ -110,11 +110,11 @@ export function InboxMock() {
           <Box sx={{ color: C.muted, fontSize: 13 }}>Pune</Box>
         </Box>
         <Box>
-          <Box sx={{ fontSize: 12, fontWeight: 600, color: C.muted, mb: 1, textTransform: 'uppercase', letterSpacing: '.06em' }}>One contact, every channel</Box>
+          <Box sx={{ fontSize: 12, fontWeight: 600, color: C.muted, mb: 1 }}>One contact, every channel</Box>
           {(['whatsapp', 'instagram', 'email'] as Channel[]).map((ch) => <Box key={ch} sx={{ display: 'flex', gap: 1, alignItems: 'center', py: 0.6 }}><ChannelDot ch={ch} size={20} />{CHANNEL[ch].label}</Box>)}
         </Box>
         <Box>
-          <Box sx={{ fontSize: 12, fontWeight: 600, color: C.muted, mb: 1, textTransform: 'uppercase', letterSpacing: '.06em' }}>Lead</Box>
+          <Box sx={{ fontSize: 12, fontWeight: 600, color: C.muted, mb: 1 }}>Lead</Box>
           <Badge tone="teal">From website form</Badge>
         </Box>
       </Box>
@@ -174,14 +174,14 @@ export function LeadsMock() {
       <Box sx={{ flex: 1, p: 3 }}>
         <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>{['All sources', 'Website', 'Chat', 'Instagram', 'WhatsApp'].map((t, i) => <Badge key={t} tone={i === 0 ? 'dark' : 'grey'}>{t}</Badge>)}</Box>
         <Box sx={{ bgcolor: '#fff', borderRadius: '14px', border: `1px solid ${C.line}`, overflow: 'hidden' }}>
-          <Box sx={{ display: 'grid', gridTemplateColumns: '1.3fr 1.2fr 1.1fr .8fr .8fr', px: 2.5, py: 1.5, fontSize: 12, fontWeight: 600, color: C.muted, textTransform: 'uppercase', letterSpacing: '.05em', borderBottom: `1px solid ${C.line}` }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1.3fr 1.2fr 1.1fr .8fr .8fr', px: 2.5, py: 1.5, fontSize: 12, fontWeight: 600, color: C.muted, borderBottom: `1px solid ${C.line}` }}>
             <span>Name</span><span>Source</span><span>Phone</span><span>When</span><span>Status</span>
           </Box>
           {LEADS.map((l) => (
             <Box key={l.name} className="ld-row" sx={{ display: 'grid', gridTemplateColumns: '1.3fr 1.2fr 1.1fr .8fr .8fr', alignItems: 'center', px: 2.5, py: 1.6, borderBottom: `1px solid ${C.line}`, fontSize: 14.5 }}>
               <b>{l.name}</b>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}><ChannelDot ch={l.ch} size={20} />{l.src}</Box>
-              <span style={{ fontFamily: FONT.mono, fontSize: 13 }}>{l.phone}</span>
+              <span style={{ fontVariantNumeric: 'tabular-nums', fontSize: 13 }}>{l.phone}</span>
               <span style={{ color: C.muted }}>{l.when}</span>
               <span><Badge tone={tone[l.status]}>{l.status}</Badge></span>
             </Box>

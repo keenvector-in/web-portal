@@ -1,20 +1,20 @@
 // KeenVector prototype tokens. Brand colours come from the logo (public/logo-mark.svg):
 // blue → indigo → violet gradient with a teal signal. Single source for the MUI theme and every mock.
 export const C = {
-  ink: '#0A0C1B',
-  ink2: '#11142A',
-  ink3: '#1A1E3A',
-  bg: '#F6F7FB',
+  ink: '#121317',
+  ink2: '#1C1E24',
+  ink3: '#2A2D35',
+  bg: '#F1F2F4',
   card: '#FFFFFF',
-  text: '#0E1226',
-  muted: '#575D78',
-  line: '#E3E5EF',
+  text: '#121317',
+  muted: '#5B5E68',
+  line: '#E2E4E8',
   lineDark: 'rgba(255,255,255,.10)',
-  blue: '#2563EB',
-  indigo: '#4F46E5',
-  violet: '#7C3AED',
-  teal: '#14B8A6',
-  indigoSoft: '#EEF0FF',
+  blue: '#4346EF',
+  indigo: '#4346EF',
+  violet: '#4346EF',
+  teal: '#1B8A4B',
+  indigoSoft: '#ECECFE',
   wa: '#25D366',
   waDeep: '#128C7E',
   waBubble: '#DCF8C6',
@@ -26,20 +26,22 @@ export const C = {
   warnSoft: '#FEF3C7'
 } as const
 
-export const GRAD = 'linear-gradient(100deg, #2563EB 0%, #4F46E5 50%, #7C3AED 100%)'
-export const GRAD_TEXT = { background: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' } as const
+// The logo mark keeps its gradient; the page itself uses the flat brand colour (matches the business admin app).
+export const GRAD = '#4346EF'
+export const GRAD_TEXT = {} as const
 
 export const FONT = {
-  display: "'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
-  body: "'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
-  mono: "'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace"
+  display: "'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  body: "'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  // code samples only
+  mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 } as const
 
 export const SHADOW = {
-  card: '0 1px 2px rgba(14,18,38,.05), 0 14px 36px -14px rgba(14,18,38,.16)',
-  float: '0 24px 60px -20px rgba(14,18,38,.38)',
-  frame: '0 50px 100px -40px rgba(14,18,38,.5)',
-  glow: '0 30px 90px -30px rgba(79,70,229,.6)'
+  card: '0 1px 2px rgba(18,19,23,.06)',
+  float: '0 2px 8px rgba(18,19,23,.10)',
+  frame: '0 1px 3px rgba(18,19,23,.08)',
+  glow: 'none'
 } as const
 
 export const EASE = [0.22, 1, 0.36, 1] as const

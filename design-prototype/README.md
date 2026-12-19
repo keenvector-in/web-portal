@@ -12,9 +12,24 @@ nothing from `../src`; the production site in the parent folder is untouched.
 
 ## Stack
 
-React 19, TypeScript, Material UI 7, GSAP + ScrollTrigger, Motion for React, Lenis (mouse wheels only).
-Brand colours come from the logo (blue → indigo → violet, teal signal); type is Inter Tight with
-JetBrains Mono for labels and code.
+React 19, TypeScript, Material UI 7, Motion for React. GSAP's ScrollTrigger is kept only to
+highlight the Features sub-nav; nothing is animated by scroll.
+
+## Look (restyle 2026-12-19)
+
+The site now shares the business admin app's identity instead of a generic SaaS look:
+
+- **Type:** Schibsted Grotesk for everything (headings at weight 800). System monospace is used
+  for code samples only.
+- **Colour:** white and `#F1F2F4` grounds, ink `#121317`, one flat brand colour, indigo `#4346EF`.
+  The logo mark keeps its own gradient; nothing else uses one.
+- **Layout:** pages are light, with a plain white nav bar and left-aligned section heads. Two
+  solid ink bands carry the channel diagram and the developer section.
+- **The one bold thing:** the hero headline, set very large beside a plain inbox.
+- **Removed:** the dark hero with its grid and glow, gradient words in headlines, caps mono
+  eyebrows and labels, arrows on buttons and the button glow, the floating pill nav, toast chips,
+  line-by-line headline reveals, scroll parallax, scroll-in fades, the sticky product story and
+  Lenis smooth scroll.
 
 ## Routes (hash router)
 
@@ -23,32 +38,14 @@ JetBrains Mono for labels and code.
 Pages other than the homepage live in `src/Pages.tsx` and reuse the homepage's exported sections
 (`AutoReplies`, `TechProvider`, `WebsiteBuilder`, `Developers`, `FinalCta`).
 
-| Page | Motion |
-|---|---|
-| Features | Sticky chip sub-nav whose pill follows the section in view; each feature's screen swings in from its side and drifts on scroll |
-| Pricing | Yearly/monthly and contact-tier switches with a sliding pill; prices count to the new value; cards stagger in. Draft banner: billing isn't live |
-| About | Mission statement inks in word by word as it scrolls; "Live now" list slides in, SMS marked coming soon |
-| Contact | Form validates inline, success state springs in (prototype: nothing is sent); WhatsApp, email and docs cards lift on hover |
+Motion left on the site happens only when a visitor acts:
+- tab and segment pills slide to the choice;
+- pricing figures count to the new value;
+- the website builder re-skins live as you type or pick a colour;
+- the contact form shows its success state.
 
-## Homepage sections and motion
-
-| Section | Motion |
-|---|---|
-| Hero | One GSAP timeline: headline lines rise out of a mask, inbox rows slide in from alternating sides, chips pop; scroll parallax on the inbox, chips and glow |
-| Connected channels | Staggered reveal. SMS shows "coming soon" |
-| Product story | CSS sticky browser frame; each chapter (inbox, AI assistant, leads, templates) swaps the screen with a crossfade; scrubbed progress rail and tilt-in. Phones show each screen inline |
-| How it fits together | Scrubbed SVG diagram: four channels draw into one inbox, which draws out to three outcomes. Phones get a vertical version |
-| Who it is for | Horizontal row driven by vertical scroll on desktop (CSS sticky, no GSAP pin); phones swipe a native scroll-snap row |
-| Website builder | Business name + colour re-skin the site live (Motion `layoutId` ring); clip-path reveal |
-| Auto-replies | Tabs for Instagram comments, Instagram DMs and WhatsApp swap the phone demo (Motion `layoutId` outline); the rules console reveals with a clip-path |
-| Meta Tech Provider | Words only, no Meta logo or badge; staggered reveal |
-| Developers | Code lines stagger in |
-| Getting started | Scrubbed connector line |
-
-The app renders once the bundled fonts load (capped at 800 ms), so a font swap can't shift the page.
-
-Every effect lives in `gsap.matchMedia` and is reverted on unmount. Under `prefers-reduced-motion`
-nothing animates and every section shows its final state.
+The product story is now four stacked rows, each a heading and a product screen. The app renders
+once the bundled font loads (capped at 800 ms), so a font swap can't shift the page.
 
 ## Copy rules
 

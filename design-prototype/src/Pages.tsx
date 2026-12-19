@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Accordion, AccordionDetails, AccordionSummary, Box, MenuItem, TextField, Typography } from '@mui/material'
 import { animate, AnimatePresence, motion } from 'motion/react'
 import { AlertTriangle, BookOpen, Bot, Check, ChevronDown, Clock, Contact, HeartHandshake, LayoutTemplate, Mail, MessageCircle, MessagesSquare, ShieldCheck } from 'lucide-react'
-import { gsap, ScrollTrigger, scrollToId, useScrollScene } from './gsap'
-import { Badge, Btn, BrowserFrame, Display, Eyebrow, Lead, Mono, RevealLines, Scaled, SectionHead, Wrap } from './ui'
+import { ScrollTrigger, scrollToId, useScrollScene } from './gsap'
+import { Badge, Btn, BrowserFrame, Display, Eyebrow, Lead, Mono, Scaled, SectionHead, Wrap } from './ui'
 import { DocsMock, InboxMock, LeadsMock, TemplatesMock } from './mocks'
 import { AutoReplies, Developers, FinalCta, TechProvider, WebsiteBuilder } from './Home'
 import { C, FONT, GRAD, GRAD_TEXT, SHADOW } from './tokens'
@@ -15,38 +15,26 @@ const DARK = { bgcolor: C.ink, color: '#fff' }
 const WA_URL = `https://wa.me/917285082801?text=${encodeURIComponent("Hi KeenVector, I'd like to know more.")}`
 
 /* ------------------------------------------------------------------ shared */
-function PageHero({ eyebrow, lines, text, children }: { eyebrow: string; lines: ReactNode[]; text: ReactNode; children?: ReactNode }) {
-  const ref = useScrollScene<HTMLElement>(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    tl.from('.rl', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.1 }, 0.1).from('.ph-fade', { autoAlpha: 0, y: 22, duration: 0.8, stagger: 0.08 }, 0.45)
-    gsap.to('.ph-glow', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } })
-  })
+function PageHero({ lines, text, children }: { eyebrow: string; lines: ReactNode[]; text: ReactNode; children?: ReactNode }) {
   return (
-    <Box ref={ref} component="section" sx={{ ...DARK, position: 'relative', overflow: 'hidden', pt: { xs: 17, md: 22 }, pb: { xs: 9, md: 12 } }}>
-      <Box className="ph-glow" aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(45% 60% at 80% 20%, rgba(79,70,229,.45), transparent 70%), radial-gradient(30% 40% at 10% 90%, rgba(20,184,166,.16), transparent 70%)' }} />
-      <Wrap sx={{ position: 'relative' }}>
-        <Box className="ph-fade"><Eyebrow light>{eyebrow}</Eyebrow></Box>
-        <RevealLines light size="lg" lines={lines} />
-        <Lead light sx={{ mt: 3.5 }}><span className="ph-fade" style={{ display: 'block' }}>{text}</span></Lead>
-        {children && <Box className="ph-fade" sx={{ mt: 5 }}>{children}</Box>}
+    <Box component="section" sx={{ bgcolor: '#fff', pt: { xs: 15, md: 20 }, pb: { xs: 8, md: 11 } }}>
+      <Wrap>
+        <Display component="h1" size="xl">{lines.map((l, i) => <Box key={i} component="span" sx={{ display: 'block' }}>{l}</Box>)}</Display>
+        <Lead sx={{ mt: 3.5 }}>{text}</Lead>
+        {children && <Box sx={{ mt: 5 }}>{children}</Box>}
       </Wrap>
     </Box>
   )
 }
 
 /** Text beside a product screen; the screen swings in from its side and drifts on scroll. */
-function FeatureBlock({ id, I, eyebrow, title, text, points, url, screen, flip }: { id: string; I: typeof Bot; eyebrow: string; title: string; text: string; points: string[]; url: string; screen: ReactNode; flip?: boolean }) {
-  const ref = useScrollScene<HTMLElement>(({ desktop, root }) => {
-    gsap.from(root.querySelectorAll('.fb-copy > *'), { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: root, start: 'top 75%' } })
-    gsap.from(root.querySelector('.fb-shot'), { x: desktop ? (flip ? -90 : 90) : 0, y: desktop ? 0 : 50, rotateY: desktop ? (flip ? 12 : -12) : 0, autoAlpha: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: root, start: 'top 75%' } })
-    if (desktop) gsap.fromTo(root.querySelector('.fb-shot-in'), { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } })
-  })
+function FeatureBlock({ id, eyebrow, title, text, points, url, screen, flip }: { id: string; I: typeof Bot; eyebrow: string; title: string; text: string; points: string[]; url: string; screen: ReactNode; flip?: boolean }) {
+  const ref = useScrollScene<HTMLElement>()
   return (
     <Box ref={ref} component="section" id={id} sx={{ py: { xs: 8, md: 12 }, scrollMarginTop: 140 }}>
       <Wrap>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: flip ? '1.25fr .75fr' : '.75fr 1.25fr' }, gap: { xs: 5, md: 8 }, alignItems: 'center' }}>
           <Box className="fb-copy" sx={{ order: { md: flip ? 2 : 1 } }}>
-            <Box sx={{ width: 44, height: 44, borderRadius: '12px', display: 'grid', placeItems: 'center', bgcolor: C.indigoSoft, color: C.indigo, mb: 2.5 }}><I size={22} /></Box>
             <Eyebrow>{eyebrow}</Eyebrow>
             <Display size="md">{title}</Display>
             <Lead sx={{ mt: 2.5, fontSize: { xs: 16, md: 17 } }}>{text}</Lead>
@@ -89,7 +77,7 @@ export function Features() {
   return (
     <>
       <PageHero eyebrow="Features" lines={['Everything a', 'chat-first business', <Box key="g" component="span" sx={GRAD_TEXT}>runs on.</Box>]} text="One inbox for WhatsApp, Instagram, website chat and email. Auto-replies, an AI assistant, leads, templates and a website, all under one login.">
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}><Btn href="#/">Get started</Btn><Btn kind="ghostLight" arrow={false} href="#/pricing">See pricing</Btn></Box>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}><Btn href="#/">Get started</Btn><Btn kind="ghost" href="#/pricing">See pricing</Btn></Box>
       </PageHero>
       <SubNav />
       <FeatureBlock id="inbox" I={MessagesSquare} eyebrow="Shared inbox" title="Every channel, one conversation per customer." text="WhatsApp, Instagram DMs, website chat and email side by side. Your whole team replies from the browser, on the channel the customer used." points={['Reply as a team from any browser', 'One contact per person across every channel', 'Works on any laptop, no phone passed around']} url="KeenVector · Inbox" screen={<InboxMock />} />
@@ -153,15 +141,12 @@ export function Pricing() {
   const [annual, setAnnual] = useState<'annual' | 'monthly'>('annual')
   const [tier, setTier] = useState<(typeof TIERS)[number]>('1,000')
   const ti = TIERS.indexOf(tier)
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.pr-card', { y: 60, autoAlpha: 0, stagger: 0.12, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.pr-cards', start: 'top 85%' } })
-    gsap.from('.pr-faq', { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.7, scrollTrigger: { trigger: '.pr-faqs', start: 'top 85%' } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
     <>
       <PageHero eyebrow="Pricing" lines={['Pay for the people', <Box key="g" component="span" sx={GRAD_TEXT}>you talk to.</Box>]} text="Plans are priced by monthly active contacts. Every plan includes the shared inbox for all four live channels.">
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}>
-          <Segmented dark id="pr-cycle" label="Billing cycle" value={annual} onChange={setAnnual} options={[['annual', <>Yearly <Box component="span" sx={{ color: C.teal, ml: 0.5 }}>−20%</Box></>], ['monthly', 'Monthly']]} />
+          <Segmented id="pr-cycle" label="Billing cycle" value={annual} onChange={setAnnual} options={[['annual', <>Yearly <Box component="span" sx={{ color: C.teal, ml: 0.5 }}>−20%</Box></>], ['monthly', 'Monthly']]} />
         </Box>
       </PageHero>
       <Box ref={ref} component="section" sx={{ py: { xs: 8, md: 12 } }}>
@@ -185,12 +170,12 @@ export function Pricing() {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}><Typography sx={{ fontFamily: FONT.display, fontWeight: 650, fontSize: 24, letterSpacing: '-0.03em' }}>{p.name}</Typography>{p.featured && <Badge tone="teal">Most picked</Badge>}</Box>
                     <Typography sx={{ mt: 0.75, fontSize: 14.5, color: p.featured ? 'rgba(226,232,255,.7)' : C.muted, minHeight: 44 }}>{p.tag}</Typography>
                     <Box sx={{ mt: 3, display: 'flex', alignItems: 'baseline', gap: 0.75 }}>
-                      <Typography component="span" sx={{ fontFamily: FONT.display, fontWeight: 650, fontSize: 44, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums' }}><Price v={eff} /></Typography>
+                      <Typography component="span" sx={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 44, letterSpacing: '-0.03em' }}><Price v={eff} /></Typography>
                       <Typography component="span" sx={{ opacity: 0.6 }}>/month</Typography>
                     </Box>
                     <Typography sx={{ fontSize: 13, opacity: 0.6, minHeight: 20 }}>{annual === 'annual' ? `${rupees(eff * 12)} billed yearly` : 'billed monthly'}</Typography>
                     <Box sx={{ mt: 3 }}><Btn kind={p.featured ? 'light' : 'primary'} href={p.cta === 'Talk to us' ? '#/contact' : '#/'}>{p.cta}</Btn></Box>
-                    <Mono sx={{ mt: 4, mb: 1.5, fontSize: 12, letterSpacing: '.06em', textTransform: 'uppercase', opacity: 0.6 }}>{p.lead}</Mono>
+                    <Mono sx={{ mt: 4, mb: 1.5, fontSize: 12, opacity: 0.6 }}>{p.lead}</Mono>
                     <Box sx={{ display: 'grid', gap: 1.25 }}>{p.features.map((f) => <Box key={f} sx={{ display: 'flex', gap: 1.25, fontSize: 15 }}><Box sx={{ mt: 0.25 }}><Check size={17} color={C.teal} /></Box>{f}</Box>)}</Box>
                   </Box>
                 </Box>
@@ -225,12 +210,7 @@ const PRINCIPLES = [
 const LIVE = ['WhatsApp, Instagram DMs and comments, website chat, email', 'Auto-replies on Instagram and WhatsApp', 'AI assistant trained on your documents', 'Leads and contacts', 'WhatsApp template approval', 'Website builder', 'Message API and webhooks']
 
 export function About() {
-  const ref = useScrollScene<HTMLElement>(() => {
-    // word-by-word ink-in as the statement scrolls through the viewport
-    gsap.fromTo('.ab-w', { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.ab-statement', start: 'top 80%', end: 'bottom 45%', scrub: true } })
-    gsap.from('.ab-card', { y: 50, autoAlpha: 0, stagger: 0.12, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.ab-cards', start: 'top 85%' } })
-    gsap.from('.ab-live > *', { x: -20, autoAlpha: 0, stagger: 0.06, duration: 0.6, scrollTrigger: { trigger: '.ab-live', start: 'top 85%' } })
-  })
+  const ref = useScrollScene<HTMLElement>()
   return (
     <>
       <PageHero eyebrow="About" lines={['Every customer', <Box key="g" component="span" sx={GRAD_TEXT}>gets an answer.</Box>]} text="KeenVector is a business communication platform: one inbox for the conversations your customers already start on WhatsApp, Instagram, your website and email." />
@@ -291,10 +271,7 @@ export function ContactPage() {
     setErr(x)
     if (!Object.keys(x).length) setSent(true)
   }
-  const ref = useScrollScene<HTMLElement>(() => {
-    gsap.from('.ct-side > *', { x: 40, autoAlpha: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', delay: 0.3 })
-    gsap.from('.ct-form', { y: 50, autoAlpha: 0, duration: 0.9, ease: 'power3.out', delay: 0.2 })
-  })
+  const ref = useScrollScene<HTMLElement>()
   const field = { '& .MuiOutlinedInput-root': { borderRadius: '14px', bgcolor: '#fff' } }
   const side: [typeof Mail, string, string, string][] = [
     [MessageCircle, 'WhatsApp us', '+91 72850 82801', WA_URL],
@@ -314,7 +291,7 @@ export function ContactPage() {
                     <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.1 }} style={{ width: 72, height: 72, borderRadius: '50%', background: GRAD, display: 'grid', placeItems: 'center', margin: '0 auto 24px' }}><Check size={36} color="#fff" /></motion.div>
                     <Display size="md" component="h2">Thanks, {f.name.split(' ')[0]}.</Display>
                     <Lead sx={{ mx: 'auto', mt: 2 }}>We'll reply to {f.email}.</Lead>
-                    <Typography sx={{ mt: 2, color: C.muted, fontSize: 13, fontFamily: FONT.mono }}>Prototype: nothing was sent.</Typography>
+                    <Typography sx={{ mt: 2, color: C.muted, fontSize: 13 }}>Prototype: nothing was sent.</Typography>
                     <Box sx={{ mt: 4 }}><Btn kind="ghost" arrow={false} onClick={() => { setSent(false); setF({ ...f, message: '' }) }}>Send another</Btn></Box>
                   </motion.div>
                 ) : (

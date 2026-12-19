@@ -3,8 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { MotionConfig } from 'motion/react'
-import '@fontsource-variable/inter-tight'
-import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/schibsted-grotesk'
 import { theme } from './theme'
 import { Shell } from './Shell'
 import { Home } from './Home'
@@ -13,7 +12,7 @@ import { About, ContactPage, Features, Pricing } from './Pages'
 
 // Render once the bundled fonts are in (capped at 800 ms), so the font swap can't re-wrap headlines
 // and shift the page after first paint.
-const fonts = ["400 1em 'Inter Tight Variable'", "650 1em 'Inter Tight Variable'", "500 1em 'JetBrains Mono Variable'"].map((f) => document.fonts.load(f))
+const fonts = ["400 1em 'Schibsted Grotesk Variable'", "800 1em 'Schibsted Grotesk Variable'"].map((f) => document.fonts.load(f))
 Promise.race([Promise.all(fonts), new Promise((r) => setTimeout(r, 800))]).finally(() => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
