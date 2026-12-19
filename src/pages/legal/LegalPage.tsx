@@ -13,10 +13,10 @@ export function LegalPage({
   return (
     <>
       <Seo title={title} description={`${title} for KeenVector.`} />
-      <Container className="max-w-3xl py-20">
-        <h1 className="font-display text-4xl font-bold text-white">{title}</h1>
-        <p className="mt-3 text-xs text-ink-500">Last updated: {site.legal.lastUpdated}</p>
-        <div className="prose-legal mt-8 space-y-6 text-sm leading-relaxed text-ink-300">
+      <Container className="max-w-3xl pb-24 pt-32 md:pt-40">
+        <h1 className="font-display text-[clamp(36px,5vw,56px)] font-extrabold leading-[1.05] tracking-[-0.035em] text-kv-ink">{title}</h1>
+        <p className="mt-3 text-sm text-kv-muted">Last updated: {site.legal.lastUpdated}</p>
+        <div className="prose-legal mt-8 space-y-8 text-base leading-relaxed text-kv-muted">
           {children}
         </div>
       </Container>
@@ -27,14 +27,14 @@ export function LegalPage({
 export function LegalSection({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="font-display text-lg font-semibold text-white">{heading}</h2>
+      <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-kv-ink">{heading}</h2>
       <div className="mt-2 space-y-3">{children}</div>
     </section>
   );
 }
 
 // Shared links so every page points at the same addresses.
-const linkClass = "text-brand-300 hover:underline";
+const linkClass = "font-medium text-kv-brand underline-offset-2 hover:underline";
 
 export function SupportEmail() {
   return (

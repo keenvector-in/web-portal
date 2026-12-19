@@ -1,108 +1,71 @@
-import { Button, Container, Link, Menu, MessageCircle, NavLink, Outlet, X, useLocation } from "@keenvector/kvcl";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Link, Menu, MessageCircle, NavLink, Outlet, X, useLocation } from "@keenvector/kvcl";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { env } from "../config/env";
-import { ScrollProgress } from "../components/motion";
 import { Logo } from "../components/Logo";
+import { Btn, Wrap } from "../components/site/ui";
 import { footerLinks, marketingNav, site, whatsappUrl } from "../config/site";
 
-function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
+// 2026-12-19 redesign: plain white bar (hairline once scrolled), dark ink footer.
 
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const f = () => setScrolled(window.scrollY > 40);
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  const link = "rounded-lg px-3 py-2 text-[14.5px] font-medium text-kv-muted no-underline hover:bg-kv-ink/[0.06] hover:text-kv-ink";
   return (
-    <header
-      className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
-        scrolled ? "border-white/10 bg-ink-950/55 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"
-      }`}
-    >
-      <Container className="flex h-16 items-center justify-between">
-        <Link to="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <Logo />
+    <header className={`fixed inset-x-0 top-0 z-50 border-b bg-white ${scrolled ? "border-kv-line" : "border-transparent"}`}>
+      <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-2 px-5 md:px-10">
+        <Link to="/" aria-label="KeenVector home" className="shrink-0">
+          <Logo onLight />
         </Link>
-        <nav className="hidden items-center gap-8 md:flex">
+        <span className="flex-1" />
+        <div className="hidden items-center gap-0.5 md:flex">
           {marketingNav.map((item) => (
-            <NavLink
-              key={item.href}
-              to={item.href}
-              className={({ isActive }) =>
-                `relative py-1 text-sm font-medium transition-colors ${
-                  isActive ? "text-white" : "text-ink-300 hover:text-white"
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {item.label}
-                  {isActive ? (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-logo-from to-accent-400"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  ) : null}
-                </>
-              )}
+            <NavLink key={item.href} to={item.href} className={({ isActive }) => `${link} ${isActive ? "!font-semibold !text-kv-ink" : ""}`}>
+              {item.label}
             </NavLink>
           ))}
-        </nav>
-        <div className="hidden items-center gap-3 md:flex">
-          <Button as={Link} to="/login" variant="ghost" size="md">
-            Log in
-          </Button>
-          <Button as={Link} to="/register" variant="primary" size="md">
-            Get started
-          </Button>
+          <Link to="/login" className={`${link} ml-2`}>Log in</Link>
+          <Btn to="/register" small>Get started</Btn>
         </div>
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-md text-ink-200 hover:bg-white/5 md:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="grid h-11 w-11 place-items-center rounded-xl bg-kv-ground text-kv-ink md:hidden">
+          <Menu size={20} />
         </button>
-      </Container>
-
+      </nav>
       <AnimatePresence>
-      {open ? (
-        <motion.div
-          key="mobile-nav"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden border-t border-white/5 bg-ink-950 md:hidden"
-        >
-          <Container className="flex flex-col gap-1 py-4">
-            {marketingNav.map((item) => (
-              <NavLink
-                key={item.href}
-                to={item.href}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive ? "bg-white/5 text-white" : "text-ink-300 hover:bg-white/5 hover:text-white"
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <div className="mt-3 flex flex-col gap-2 px-3">
-              <Button as={Link} to="/login" variant="ghost" size="md" onClick={() => setOpen(false)}>
-                Log in
-              </Button>
-              <Button as={Link} to="/register" variant="primary" size="md" onClick={() => setOpen(false)}>
-                Get started
-              </Button>
+        {open ? (
+          <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.22 }} className="fixed inset-0 z-[60] overflow-y-auto bg-kv-ink p-6">
+            <div className="mb-10 flex items-center justify-between">
+              <Logo />
+              <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-white">
+                <X size={20} />
+              </button>
             </div>
-          </Container>
-        </motion.div>
-      ) : null}
+            {marketingNav.map((item) => (
+              <Link key={item.href} to={item.href} className="block py-3 font-display text-[34px] font-bold tracking-[-0.03em] text-white no-underline">
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/login" className="block py-3 font-display text-[34px] font-bold tracking-[-0.03em] text-white/70 no-underline">Log in</Link>
+            <div className="mt-8"><Btn to="/register">Get started</Btn></div>
+          </motion.div>
+        ) : null}
       </AnimatePresence>
     </header>
   );
@@ -110,48 +73,39 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-ink-950">
-      <Container className="grid gap-10 py-14 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <Logo />
-          <p className="mt-3 max-w-xs text-sm text-ink-400">{site.description}</p>
-          <a href={`mailto:${site.supportEmail}`} className="mt-3 inline-block text-sm text-ink-400 hover:text-white">
-            {site.supportEmail}
-          </a>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-1.5 flex items-center gap-1.5 text-sm text-ink-400 hover:text-white">
-            <MessageCircle className="h-4 w-4 text-accent-400" aria-hidden /> WhatsApp {site.whatsappDisplay}
-          </a>
+    <footer className="bg-kv-ink pb-8 pt-16 text-white md:pt-20">
+      <Wrap>
+        <div className="flex flex-wrap items-start justify-between gap-10">
+          <div className="max-w-[360px]">
+            <Logo />
+            <p className="mt-5 leading-relaxed text-[rgba(226,232,255,.65)]">Every customer conversation in one place, with an AI assistant that answers when you can't.</p>
+            <a href={`mailto:${site.supportEmail}`} className="mt-4 block text-[15px] text-[rgba(226,232,255,.75)] no-underline hover:text-white">{site.supportEmail}</a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-1.5 flex items-center gap-1.5 text-[15px] text-[rgba(226,232,255,.75)] no-underline hover:text-white">
+              <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp {site.whatsappDisplay}
+            </a>
+          </div>
+          <div className="flex flex-wrap gap-12 text-[15px] text-[rgba(226,232,255,.75)]">
+            <FooterColumn title="Product" links={footerLinks.product} />
+            <FooterColumn title="Company" links={footerLinks.company} />
+            <FooterColumn title="Legal" links={footerLinks.legal} />
+          </div>
         </div>
-        <FooterColumn title="Product" links={footerLinks.product} />
-        <FooterColumn title="Company" links={footerLinks.company} />
-        <FooterColumn title="Legal" links={footerLinks.legal} />
-      </Container>
-      <Container className="border-t border-white/5 py-6 text-xs text-ink-500">
-        © {new Date().getFullYear()} {site.legal.name} ({site.legal.udyam}), {site.legal.location}. All rights reserved.
-      </Container>
+        <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-[rgba(226,232,255,.5)]">
+          <span>© {new Date().getFullYear()} {site.legal.name} ({site.legal.udyam}), {site.legal.location}. All rights reserved.</span>
+          <span>Meta Tech Provider</span>
+        </div>
+      </Wrap>
     </footer>
   );
 }
 
-function FooterColumn({
-  title,
-  links,
-}: {
-  title: string;
-  links: readonly { label: string; href: string }[];
-}) {
+function FooterColumn({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
   return (
-    <div>
-      <h4 className="text-sm font-semibold text-white">{title}</h4>
-      <ul className="mt-4 space-y-2.5">
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link to={link.href} className="text-sm text-ink-400 hover:text-white">
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="grid content-start gap-2">
+      <b className="text-white">{title}</b>
+      {links.map((l) => (
+        <Link key={l.href} to={l.href} className="text-inherit no-underline hover:text-white">{l.label}</Link>
+      ))}
     </div>
   );
 }
@@ -175,21 +129,16 @@ function useChatWidget() {
 export function MarketingLayout() {
   useChatWidget();
   const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
-    <div className="flex min-h-screen flex-col bg-ink-950">
-      <ScrollProgress />
+    <div className="flex min-h-screen flex-col bg-kv-ground text-kv-ink">
+      <a href="#main" className="absolute -left-[999px] focus:left-3 focus:top-3 focus:z-[99] focus:rounded-lg focus:bg-white focus:p-3">Skip to content</a>
       <Navbar />
-      {/* Enter-only page transition: exit would need a frozen outlet, and the
-          fade-in alone reads as a transition on a marketing site. */}
-      <motion.main
-        key={pathname}
-        className="flex-1"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      >
+      <main id="main" className="flex-1">
         <Outlet />
-      </motion.main>
+      </main>
       <Footer />
       {/* Bottom-left: the chat widget's bubble owns bottom-right. */}
       <a
@@ -197,7 +146,7 @@ export function MarketingLayout() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with us on WhatsApp, ${site.whatsappDisplay}`}
-        className="fixed bottom-5 left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-accent-500 text-white shadow-card transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
+        className="fixed bottom-5 left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_2px_8px_rgba(18,19,23,.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kv-brand focus-visible:ring-offset-2"
       >
         <MessageCircle className="h-6 w-6" aria-hidden />
       </a>

@@ -1,180 +1,74 @@
-import { BarChart3, Card, Check, Gauge, Layers, Link, Megaphone, PlugZap, ShieldCheck, Users } from "@keenvector/kvcl";
+import { useEffect, useState, type ReactNode } from "react";
+import { motion } from "motion/react";
 import { Seo } from "../../components/Seo";
-import { CHANNEL_META, marketingChannels } from "../../config/channels";
+import { PageHero } from "../../components/site/PageHero";
+import { AutoReplies, Developers, FinalCta, TechProvider, WebsiteBuilder } from "../../components/site/sections";
+import { DocsMock, InboxMock, LeadsMock, TemplatesMock } from "../../components/site/mocks";
+import { BrowserFrame, Btn, Check16, Display, Eyebrow, Lead, Scaled, Wrap } from "../../components/site/ui";
 
-const differentiators = [
-  {
-    icon: ShieldCheck,
-    title: "Built for India, not retrofitted",
-    body: "WhatsApp Business API onboarding and template approval is handled inside the platform — not a manual side-process with a separate vendor.",
-  },
-  {
-    icon: Gauge,
-    title: "One inbox, every reply",
-    body: "Replies to a campaign land in the same shared inbox as every other conversation, so your team answers them in one place.",
-  },
-  {
-    icon: Layers,
-    title: "No engineering ticket required",
-    body: "Non-technical teams manage campaigns themselves. Developers get a real API and webhooks when they need to go deeper.",
-  },
-];
+/** Text beside a product screen, alternating sides. */
+function FeatureBlock({ id, eyebrow, title, text, points, url, screen, flip }: { id: string; eyebrow: string; title: string; text: string; points: string[]; url: string; screen: ReactNode; flip?: boolean }) {
+  return (
+    <section id={id} className="scroll-mt-36 py-16 md:py-24">
+      <Wrap className={`grid items-center gap-10 md:gap-16 ${flip ? "md:grid-cols-[1.25fr_.75fr]" : "md:grid-cols-[.75fr_1.25fr]"}`}>
+        <div className={flip ? "md:order-2" : ""}>
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <Display size="md">{title}</Display>
+          <Lead className="mt-5 !text-base md:!text-[17px]">{text}</Lead>
+          <div className="mt-6 grid gap-2.5">{points.map((p) => <Check16 key={p}>{p}</Check16>)}</div>
+        </div>
+        <div className={flip ? "md:order-1" : ""}>
+          <BrowserFrame url={url}><Scaled w={1200} h={760}>{screen}</Scaled></BrowserFrame>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
 
-const messagingPoints = [
-  "One inbox and one template library across every connected channel",
-  "Per-channel delivery receipts normalized into a single status model",
-];
+const SUBNAV: [string, string][] = [["inbox", "Inbox"], ["auto-replies", "Auto-replies"], ["ai", "AI assistant"], ["leads", "Leads"], ["templates", "Templates"], ["website", "Website"], ["developers", "API"]];
 
-const campaignPoints = [
-  "Segment builder with live audience-size preview before you send",
-  "Schedule a campaign on WhatsApp or Instagram, paced so it stays within limits",
-  "Sent counted per campaign; delivered and read too on WhatsApp",
-];
+/** Sticky row of section links; the one in view gets a sliding pill. */
+function SubNav() {
+  const [on, setOn] = useState(SUBNAV[0][0]);
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setOn(e.target.id)), { rootMargin: "-45% 0px -55% 0px" });
+    SUBNAV.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="sticky top-20 z-40 -mt-7 flex justify-center px-3 md:top-[84px]">
+      <nav aria-label="Features" className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-kv-line bg-white/85 p-1.5 shadow-[0_1px_2px_rgba(18,19,23,.06)] backdrop-blur-md [scrollbar-width:none]">
+        {SUBNAV.map(([id, l]) => (
+          <button key={id} type="button" aria-current={on === id ? "true" : undefined} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })} className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${on === id ? "text-white" : "text-kv-muted"}`}>
+            {on === id ? <motion.span layoutId="sub-pill" transition={{ type: "spring", stiffness: 420, damping: 36 }} className="absolute inset-0 rounded-full bg-kv-brand" /> : null}
+            <span className="relative">{l}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
 
 export function Features() {
   return (
     <>
-      <Seo
-        title="Features"
-        description="WhatsApp, Instagram and email messaging, campaigns and their delivery numbers — all in one platform."
-      />
-
-      <div className="mx-auto max-w-3xl px-6 pt-16 text-center">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-white">Everything you need, one platform</h1>
-        <p className="mt-3 text-ink-300">
-          Messaging, campaigns and their delivery numbers — not five disconnected
-          tools stitched together with spreadsheets.
-        </p>
-      </div>
-
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <PlugZap className="h-7 w-7 text-brand-400" />
-            <h2 className="mt-3 font-display text-2xl font-bold text-white">Multi-channel messaging</h2>
-            <p className="mt-2 text-ink-300">
-              Connect WhatsApp, Email and Instagram once — then use them
-              everywhere across campaigns. SMS is coming soon.
-            </p>
-            <ul className="mt-4 space-y-2">
-              {messagingPoints.map((p) => (
-                <li key={p} className="flex items-start gap-2 text-sm text-ink-300">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <Card>
-            <div className="grid grid-cols-2 gap-3">
-              {marketingChannels.map((c) => {
-                const meta = CHANNEL_META[c];
-                return (
-                  <div key={c} className="flex items-center gap-2 rounded-lg border border-white/10 bg-ink-950 p-3">
-                    <meta.icon className={`h-5 w-5 ${meta.className}`} />
-                    <span className="text-sm font-medium text-white">{meta.label}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      <section className="border-y border-white/5 bg-ink-900/40 py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <Card className="order-2 lg:order-1">
-              <p className="text-xs font-medium text-ink-400">Campaign wizard</p>
-              <div className="mt-3 space-y-2">
-                {["Choose audience segment", "Pick channel(s) & template", "Schedule & launch"].map((s, i) => (
-                  <div key={s} className="flex items-center gap-3 rounded-lg border border-white/10 bg-ink-950 p-3 text-sm text-white">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-xs font-semibold text-brand-300">
-                      {i + 1}
-                    </span>
-                    {s}
-                  </div>
-                ))}
-              </div>
-            </Card>
-            <div className="order-1 lg:order-2">
-              <Megaphone className="h-7 w-7 text-brand-400" />
-              <h2 className="mt-3 font-display text-2xl font-bold text-white">Multi-channel campaigns</h2>
-              <p className="mt-2 text-ink-300">
-                Pick your contacts and launch a campaign on WhatsApp or Instagram —
-                with sent, delivered and read counts built in.
-              </p>
-              <ul className="mt-4 space-y-2">
-                {campaignPoints.map((p) => (
-                  <li key={p} className="flex items-start gap-2 text-sm text-ink-300">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-white/5 bg-ink-900/40 py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Card>
-              <Users className="h-7 w-7 text-brand-400" />
-              <h2 className="mt-3 text-xl font-bold text-white">Contacts & Customer 360</h2>
-              <p className="mt-2 text-ink-300">
-                One timeline per contact across every channel — messages and payments —
-                so your team never loses context.
-              </p>
-            </Card>
-            <Card>
-              <BarChart3 className="h-7 w-7 text-brand-400" />
-              <h2 className="mt-3 text-xl font-bold text-white">Campaign analytics</h2>
-              <p className="mt-2 text-ink-300">
-                Every campaign shows how many messages were sent and, on WhatsApp,
-                how many were delivered and read.
-              </p>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-2xl font-bold text-white">
-              Why teams pick KeenVector over stitching tools together
-            </h2>
-            <p className="mt-2 text-ink-300">
-              Most businesses run messaging and analytics as separate vendors with no
-              shared context. That's the gap KeenVector closes.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            {differentiators.map((d) => (
-              <Card key={d.title}>
-                <d.icon className="h-6 w-6 text-brand-400" />
-                <h3 className="mt-3 text-base font-semibold text-white">{d.title}</h3>
-                <p className="mt-2 text-sm text-ink-300">{d.body}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-white/5 bg-ink-900/40 py-16 text-center">
-        <h2 className="font-display text-2xl font-bold text-white">Connects with what you already use</h2>
-        <p className="mx-auto mt-2 max-w-xl text-ink-300">
-          WhatsApp, Email and Instagram, connected once.
-        </p>
-        <Link
-          to="/contact"
-          className="mt-6 inline-flex h-10 items-center rounded-md border border-white/10 bg-ink-950 px-5 text-sm font-medium text-white hover:bg-white/5"
-        >
-          Talk to us about integrations
-        </Link>
-      </section>
+      <Seo title="Features" description="One inbox for WhatsApp, Instagram, website chat and email, with auto-replies, an AI assistant, leads, templates and a website." />
+      <PageHero lines={["Everything a", "chat-first business", "runs on."]} text="One inbox for WhatsApp, Instagram, website chat and email. Auto-replies, an AI assistant, leads, templates and a website, all under one login.">
+        <div className="flex flex-wrap gap-3"><Btn to="/register">Get started</Btn><Btn kind="ghost" to="/pricing">See pricing</Btn></div>
+      </PageHero>
+      <SubNav />
+      <FeatureBlock id="inbox" eyebrow="Shared inbox" title="Every channel, one conversation per customer." text="WhatsApp, Instagram DMs, website chat and email side by side. Your whole team replies from the browser, on the channel the customer used." points={["Reply as a team from any browser", "One contact per person across every channel", "Works on any laptop, no phone passed around"]} url="KeenVector · Inbox" screen={<InboxMock />} />
+      <AutoReplies dark />
+      <FeatureBlock id="ai" flip eyebrow="AI assistant" title="Trained on your documents, answering in your voice." text="Upload your fees, timings and FAQs. The assistant answers on your website chat and in auto-replies, and hands the chat to your team when it isn't sure." points={["Learns from PDFs, Word files and text", "Set the persona and tone yourself", "Saves the visitor as a lead"]} url="KeenVector · AI assistant" screen={<DocsMock />} />
+      <FeatureBlock id="leads" eyebrow="Leads and contacts" title="Every enquiry in one list, not in screenshots." text="Website forms, chats and DMs land in one place with where they came from, so nobody falls through the cracks." points={["Where each lead came from", "Export to CSV any time", "Contact history across channels"]} url="KeenVector · Leads" screen={<LeadsMock />} />
+      <FeatureBlock id="templates" flip eyebrow="WhatsApp templates" title="Submit for approval and watch it turn green." text="Write a template, submit it to Meta from the console and see the status update in place. No emails back and forth." points={["Status updates as Meta reviews it", "Variables for names and order numbers", "Use approved templates in replies and the API"]} url="KeenVector · Templates" screen={<TemplatesMock />} />
+      <TechProvider />
+      <WebsiteBuilder />
+      <Developers />
+      <FinalCta />
     </>
   );
 }
