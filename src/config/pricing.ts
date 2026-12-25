@@ -10,31 +10,31 @@ export interface PricingPlan {
   tagline: string;
   featuresLead: string;
   features: string[];
-  cta: "Start free trial" | "Talk to us";
+  cta: "Sign up free" | "Talk to us";
   featured?: boolean;
 }
 
 export const pricingPlans: PricingPlan[] = [
   {
     name: "Starter",
-    prices: { "1,000": 4999, "2,500": 6999, "5,000": 9999, "10,000": 14999 },
+    prices: { "1,000": 1999, "2,500": 2999, "5,000": 4499, "10,000": 6999 },
     tagline: "For a small team moving off one shared phone.",
     featuresLead: "Includes",
     features: ["5 users", "Shared inbox: WhatsApp, Instagram, website chat, email", "Leads and contacts", "Website builder"],
-    cta: "Start free trial",
+    cta: "Sign up free",
   },
   {
     name: "Growth",
-    prices: { "1,000": 12999, "2,500": 16999, "5,000": 22999, "10,000": 31999 },
+    prices: { "1,000": 4999, "2,500": 6499, "5,000": 8999, "10,000": 12999 },
     tagline: "For teams that want replies to go out on their own.",
     featuresLead: "Everything in Starter, plus",
     features: ["15 users", "Auto-replies on Instagram and WhatsApp", "AI assistant trained on your documents", "WhatsApp template approval"],
-    cta: "Start free trial",
+    cta: "Sign up free",
     featured: true,
   },
   {
     name: "Advanced",
-    prices: { "1,000": 24999, "2,500": 31999, "5,000": 41999, "10,000": 54999 },
+    prices: { "1,000": 9999, "2,500": 12999, "5,000": 16999, "10,000": 22999 },
     tagline: "For businesses connecting their own systems.",
     featuresLead: "Everything in Growth, plus",
     features: ["50 users", "Message API with keys and idempotency", "Webhooks to your own endpoint"],
@@ -58,7 +58,7 @@ export interface UsageRate {
 }
 
 export const usageRates: UsageRate[] = [
-  { channel: "WhatsApp", perMessage: 0.15, note: "Platform fee. Meta's own WhatsApp charges are billed by Meta to your WhatsApp Business Account." },
+  { channel: "WhatsApp", perMessage: 0.15, note: "Meta bills its own WhatsApp charges to your WhatsApp Business Account directly; we add a flat ₹0.15 per message." },
   { channel: "Instagram DMs", perMessage: 0.05, note: "Includes comment replies and private replies." },
   { channel: "Email", perMessage: 0.05, note: "Per email sent from your connected domain." },
   { channel: "Slack", perMessage: 0.02, note: "Alerts and forwards posted to your Slack workspace." },
