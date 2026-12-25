@@ -81,6 +81,7 @@ export function Pricing() {
               );
             })}
           </div>
+          <p className="mt-6 text-sm text-kv-muted">Billing isn't switched on yet. You pay nothing until we email you, before it starts.</p>
 
           <div className="mt-20 grid gap-8 md:mt-28 md:grid-cols-[.7fr_1.3fr] md:gap-16">
             <div>

@@ -4,7 +4,7 @@
 export const faqs = [
   {
     q: "Can I switch plans later?",
-    a: "Yes, you can upgrade or downgrade at any time from Billing inside your workspace. Your current plan stays active until the new plan's first payment goes through, so sending never stops mid-change.",
+    a: "Yes. Once billing is switched on, you can upgrade or downgrade at any time from Billing inside your workspace. Your current plan stays active until the new plan's first payment goes through, so sending never stops mid-change.",
   },
   {
     q: "Do you support WhatsApp Business API?",
@@ -12,11 +12,11 @@ export const faqs = [
   },
   {
     q: "How are messages charged?",
-    a: "Each message you send is charged per channel from a prepaid wallet in your workspace — see the message rates above. Top up any time with UPI, cards or netbanking.",
+    a: "Each message you send is charged per channel from a prepaid wallet in your workspace — see the message rates above. Wallet top-ups open when billing is switched on.",
   },
   {
-    q: "Is there a free trial?",
-    a: "Yes, every new account starts on a free trial with sandbox sending — no card required to explore the dashboard.",
+    q: "Do I pay anything now?",
+    a: "No. Billing isn't switched on yet. Sign up and use your workspace; we'll email you before any charge starts.",
   },
   {
     q: "What happens after I sign up?",
