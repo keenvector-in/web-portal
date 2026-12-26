@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type FormEvent } from "react";
 import { site, whatsappUrl } from "../config/site";
 import { Connectors, Webhooks } from "./connect";
 import { TRADES, type Trade } from "./data";
+import { Teach } from "./teach";
 import { AgentDemo, Chat, CoverForm, Everything, Pick, Sample, type Msg, type Tile } from "./demos";
 import type { Slide } from "./Deck";
 
@@ -199,10 +200,13 @@ function Website({ business, trade, setName }: { business: string; trade: Trade;
 const TILES: Tile[] = [
   { t: "One inbox", s: "WhatsApp, Instagram, website chat and email side by side. Anyone on your team replies from the browser.", to: "inbox" },
   { t: "AI agent", s: "Replies to customers according to your business details, even when you are closed.", to: "agent" },
+  { t: "Teach your AI", s: "Upload PDF, Word, CSV or text files, or import a web page. The agent answers from what you added.", to: "teach" },
+  { t: "Playground", s: "Try questions in private, and save the answers you like as examples for the agent.", to: "teach" },
   { t: "Instagram comments", s: "People who comment get a public reply and the details in their DMs.", to: "everywhere" },
   { t: "Leads", s: "Every chat, DM and website form saved in one list your team can call from.", to: "leads" },
   { t: "Contacts", s: "One record per person across every channel. Download the list as CSV any time.", to: "leads" },
   { t: "Campaigns", s: "Message the contacts you choose on WhatsApp or Instagram through the official APIs.", to: "campaigns" },
+  { t: "Scheduled campaigns", s: "Pick a start time, or the time by which everyone should have the message.", to: "campaigns" },
   { t: "WhatsApp templates", s: "Write a template, submit it to Meta and watch its status, all in one screen.", to: "campaigns" },
   { t: "Website builder", s: "A site in your name and colour, with your AI agent and an enquiry form built in.", to: "website" },
   { t: "Business email", s: "Send email from your own domain, signed so that it is trusted, with bounces handled." },
@@ -212,6 +216,7 @@ const TILES: Tile[] = [
   { t: "Webhooks", s: "KeenVector tells your own server when a message is received, sent or fails. Signed, and tried again if your server is offline.", to: "webhooks" },
   { t: "Choose your AI", s: "Use the AI that comes with KeenVector, or your own ChatGPT or Claude key." },
   { t: "Message API", s: "Developers send messages from your own software with one API call. A retry never sends twice." },
+  { t: "Overview", s: "One screen shows who is waiting for a reply and what is going out." },
   { t: "Easy sign-up", s: "Sign up with Google or Facebook. No developer is needed for the inbox, the agent or the website." },
 ];
 
@@ -245,6 +250,7 @@ export function useSlides(): Slide[] {
         </>
       ),
     },
+    { id: "teach", name: "Teach your AI", body: () => <Teach business={business} /> },
     { id: "everywhere", name: "On every channel", body: () => <Everywhere trade={trade} business={business} /> },
     { id: "leads", name: "Leads and contacts", body: () => <Leads /> },
     { id: "campaigns", name: "Campaigns", body: () => <Campaigns business={business} /> },
