@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type FormEvent } from "react";
 import { site, whatsappUrl } from "../config/site";
+import { Connectors, Webhooks } from "./connect";
 import { TRADES, type Trade } from "./data";
 import { AgentDemo, Chat, CoverForm, Everything, Pick, Sample, type Msg, type Tile } from "./demos";
 import type { Slide } from "./Deck";
@@ -206,6 +207,10 @@ const TILES: Tile[] = [
   { t: "Website builder", s: "A site in your name and colour, with your AI agent and an enquiry form built in.", to: "website" },
   { t: "Business email", s: "Send email from your own domain, signed so that it is trusted, with bounces handled." },
   { t: "Your own accounts", s: "Connect WhatsApp and Instagram through Meta's own signup. The WhatsApp Business account stays in your name." },
+  { t: "Connectors", s: "Your AI agent looks up orders, stock or bookings in your own software, through its REST API.", to: "connectors" },
+  { t: "MCP connector", s: "Coming soon: one standard plug between your AI agent and other AI tools." },
+  { t: "Webhooks", s: "KeenVector tells your own server when a message is received, sent or fails. Signed, and tried again if your server is offline.", to: "webhooks" },
+  { t: "Choose your AI", s: "Use the AI that comes with KeenVector, or your own ChatGPT or Claude key." },
   { t: "Message API", s: "Developers send messages from your own software with one API call. A retry never sends twice." },
   { t: "Easy sign-up", s: "Sign up with Google or Facebook. No developer is needed for the inbox, the agent or the website." },
 ];
@@ -244,6 +249,8 @@ export function useSlides(): Slide[] {
     { id: "leads", name: "Leads and contacts", body: () => <Leads /> },
     { id: "campaigns", name: "Campaigns", body: () => <Campaigns business={business} /> },
     { id: "website", name: "Your website", body: () => <Website business={name || trade.name} trade={trade} setName={setName} /> },
+    { id: "connectors", name: "Connectors", body: () => <Connectors business={business} /> },
+    { id: "webhooks", name: "Webhooks", body: () => <Webhooks /> },
     { id: "everything", name: "Everything you get", body: ({ go }) => <><div className="dk-head"><h2>Everything in one login.</h2><p>Pick any feature to read about it.</p></div><Everything tiles={TILES} go={go} /></> },
     {
       id: "keenplaza", name: "With KeenPlaza", tone: "dark",
@@ -252,7 +259,7 @@ export function useSlides(): Slide[] {
           <div className="dk-head"><h2>Selling products? Add an online store.</h2><p>KeenVector talks to your customers. KeenPlaza, from the same team, takes their orders.</p></div>
           <div className="dk-2 dk-even">
             <div className="dk-card dk-pad dk-stack"><h3>KeenVector</h3><p>Answers questions, saves leads and keeps every conversation in one inbox.</p></div>
-            <div className="dk-card dk-pad dk-stack"><h3>KeenPlaza</h3><p>Your own online store with stock, offers, GST, cash on delivery, orders and returns. The KeenVector AI agent can answer shoppers there too.</p><div><a className="dk-btn" href="https://keenplaza.com/ppt">See the KeenPlaza tour</a></div></div>
+            <div className="dk-card dk-pad dk-stack"><h3>KeenPlaza</h3><p>Your own online store and Android app, with stock, offers, GST, cash on delivery, orders and returns. The KeenVector AI agent can answer shoppers there too.</p><div><a className="dk-btn" href="https://keenplaza.com/ppt">See the KeenPlaza tour</a></div></div>
           </div>
         </>
       ),
