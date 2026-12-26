@@ -17,6 +17,7 @@ import { Features } from "./pages/marketing/Features";
 import { Home } from "./pages/marketing/Home";
 import { Pricing } from "./pages/marketing/Pricing";
 import { NotFound } from "./pages/NotFound";
+import { Ppt } from "./ppt/Ppt";
 
 // The old logged-in product shell had no login guard (S-10). That surface lives in
 // business-admin-portal now, so its paths hand off there (its ProtectedRoute
@@ -67,6 +68,9 @@ function App() {
           <Route path="/whatsapp" element={<WhatsAppPolicy />} />
           <Route path="/developers" element={<ToDocs />} />
         </Route>
+
+        {/* Full-screen product tour: no site menu or footer. */}
+        <Route path="/ppt" element={<Ppt />} />
 
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
