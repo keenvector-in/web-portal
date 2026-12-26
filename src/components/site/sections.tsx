@@ -208,6 +208,8 @@ const USES: { kind: string; biz: string; ch: Channel; uses: string; msgs: { me?:
   { kind: "Clinics", biz: "Sunrise Dental Clinic", ch: "web", uses: "AI assistant on the clinic website", msgs: [{ t: "Are you open on Sunday?" }, { me: true, t: "Sunday 10 am to 1 pm. Shall the clinic call you to book?" }, { t: "Yes, 98765 43210" }] },
   { kind: "Coaching institutes", biz: "Apex Coaching", ch: "whatsapp", uses: "Enquiries from ads, answered on WhatsApp", msgs: [{ t: "When does the weekend batch start?" }, { me: true, t: "6 January. Shall I send the brochure with fees?" }, { t: "Please do" }] },
   { kind: "Real estate", biz: "Urban Nest Realty", ch: "whatsapp", uses: "Leads from the website, followed up by the team", msgs: [{ t: "Is the 2BHK in Wakad still available?" }, { me: true, t: "It is. Site visit on Saturday at 11?" }, { t: "Saturday works" }] },
+  // How the shop answers, never what a product does for health.
+  { kind: "Ayurvedic stores", biz: "Vaidya Herbals", ch: "whatsapp", uses: "Product and order questions, answered on WhatsApp", msgs: [{ t: "Is the 500 g amla powder in stock?" }, { me: true, t: "Yes, it is. Shall I send the link to order?" }, { t: "Yes, with cash on delivery" }] },
   { kind: "Local shops", biz: "Mehta Electricals", ch: "email", uses: "Email and WhatsApp orders in one place", msgs: [{ t: "Need 20 LED panels for our office. Quote?" }, { me: true, t: "Sending a quote today, with delivery on Friday." }] },
 ];
 export function UseCases() {
