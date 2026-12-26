@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type FormEvent } from "react";
 import { site, whatsappUrl } from "../config/site";
 import { Connectors, Webhooks } from "./connect";
 import { TRADES, type Trade } from "./data";
+import { Provider } from "./provider";
 import { Teach } from "./teach";
 import { AgentDemo, Chat, CoverForm, Everything, Pick, Sample, type Msg, type Tile } from "./demos";
 import type { Slide } from "./Deck";
@@ -210,7 +211,7 @@ const TILES: Tile[] = [
   { t: "WhatsApp templates", s: "Write a template, submit it to Meta and watch its status, all in one screen.", to: "campaigns" },
   { t: "Website builder", s: "A site in your name and colour, with your AI agent and an enquiry form built in.", to: "website" },
   { t: "Business email", s: "Send email from your own domain, signed so that it is trusted, with bounces handled." },
-  { t: "Your own accounts", s: "Connect WhatsApp and Instagram through Meta's own signup. The WhatsApp Business account stays in your name." },
+  { t: "Meta Tech Provider", s: "Connect WhatsApp and Instagram yourself, through Meta's own signup. No reseller in between, and the accounts stay in your name.", to: "tech-provider" },
   { t: "Connectors", s: "Your AI agent looks up orders, stock or bookings in your own software, through its REST API.", to: "connectors" },
   { t: "MCP connector", s: "Coming soon: one standard plug between your AI agent and other AI tools." },
   { t: "Webhooks", s: "KeenVector tells your own server when a message is received, sent or fails. Signed, and tried again if your server is offline.", to: "webhooks" },
@@ -252,6 +253,7 @@ export function useSlides(): Slide[] {
     },
     { id: "teach", name: "Teach your AI", body: () => <Teach business={business} /> },
     { id: "everywhere", name: "On every channel", body: () => <Everywhere trade={trade} business={business} /> },
+    { id: "tech-provider", name: "Meta Tech Provider", body: () => <Provider /> },
     { id: "leads", name: "Leads and contacts", body: () => <Leads /> },
     { id: "campaigns", name: "Campaigns", body: () => <Campaigns business={business} /> },
     { id: "website", name: "Your website", body: () => <Website business={name || trade.name} trade={trade} setName={setName} /> },
