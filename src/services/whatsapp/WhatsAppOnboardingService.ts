@@ -44,7 +44,7 @@ function loadFacebookSdk(appId: string): Promise<void> {
       return;
     }
     window.fbAsyncInit = () => {
-      window.FB!.init({ appId, xfbml: false, version: "v21.0" });
+      window.FB!.init({ appId, xfbml: false, version: "v25.0" });
       resolve();
     };
     const script = document.createElement("script");
