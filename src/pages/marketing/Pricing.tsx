@@ -87,7 +87,7 @@ export function Pricing() {
             <div>
               <Eyebrow>Per message</Eyebrow>
               <Display size="md">What each message costs.</Display>
-              <p className="mt-4 leading-relaxed text-kv-muted">On top of your plan, each message sent is charged per channel from a prepaid wallet. Top up from {rupees(WALLET_TOPUP_MIN)} to {rupees(WALLET_TOPUP_MAX)} at a time.</p>
+              <p className="mt-4 leading-relaxed text-kv-muted">On top of your plan, each message sent automatically, by a workflow, a campaign or the API, is charged per channel from a prepaid wallet. Replies your team types in the Inbox carry no KeenVector fee; on WhatsApp, Meta's own charges can still apply. Top up from {rupees(WALLET_TOPUP_MIN)} to {rupees(WALLET_TOPUP_MAX)} at a time.</p>
             </div>
             <div className="overflow-hidden rounded-2xl border border-kv-line bg-white">
               {usageRates.map((r) => (

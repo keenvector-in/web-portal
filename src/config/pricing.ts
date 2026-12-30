@@ -52,7 +52,7 @@ export const ANNUAL_DISCOUNT = 0.2;
  */
 export interface UsageRate {
   channel: string;
-  /** Rupees per message sent. */
+  /** Rupees per message sent by a workflow, campaign or the API; replies typed in the Inbox are not metered. */
   perMessage: number;
   note: string;
 }
