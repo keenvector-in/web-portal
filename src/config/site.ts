@@ -5,8 +5,8 @@ export const site = {
     "KeenVector helps businesses manage customer conversations on WhatsApp, Instagram and other channels, with automation and engagement tools, from one platform.",
   supportEmail: "support@keenvector.in",
   // WhatsApp in international format without "+", as wa.me wants it.
-  whatsappNumber: "917285082801",
-  whatsappDisplay: "+91 72850 82801",
+  whatsappNumber: "919712122107",
+  whatsappDisplay: "+91 97121 22107",
   // Must match the business-verified portfolio in Meta Business Manager (Business info).
   legal: {
     name: "KeenVector",
@@ -14,7 +14,7 @@ export const site = {
     udyam: "UDYAM-GJ-09-0082566",
     location: "Gandhinagar, Gujarat 382041, India",
     // Bump when any legal page changes.
-    lastUpdated: "20 December 2026",
+    lastUpdated: "31 December 2026",
   },
 } as const;
 
