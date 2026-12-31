@@ -12,7 +12,7 @@ import { C, FONT, GRAD, GRAD_TEXT, SHADOW } from './tokens'
 // on the live site (src/config/site.ts).
 
 const DARK = { bgcolor: C.ink, color: '#fff' }
-const WA_URL = `https://wa.me/917285082801?text=${encodeURIComponent("Hi KeenVector, I'd like to know more.")}`
+const WA_URL = `https://wa.me/919712122107?text=${encodeURIComponent("Hi KeenVector, I'd like to know more.")}`
 
 /* ------------------------------------------------------------------ shared */
 function PageHero({ lines, text, children }: { eyebrow: string; lines: ReactNode[]; text: ReactNode; children?: ReactNode }) {
@@ -274,7 +274,7 @@ export function ContactPage() {
   const ref = useScrollScene<HTMLElement>()
   const field = { '& .MuiOutlinedInput-root': { borderRadius: '14px', bgcolor: '#fff' } }
   const side: [typeof Mail, string, string, string][] = [
-    [MessageCircle, 'WhatsApp us', '+91 72850 82801', WA_URL],
+    [MessageCircle, 'WhatsApp us', '+91 97121 22107', WA_URL],
     [Mail, 'Email', 'support@keenvector.in', 'mailto:support@keenvector.in'],
     [BookOpen, 'Developer docs', 'docs.keenvector.in', 'https://docs.keenvector.in']
   ]
