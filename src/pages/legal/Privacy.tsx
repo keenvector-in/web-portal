@@ -66,6 +66,11 @@ export function Privacy() {
           models that run on our own servers to suggest or send replies for that client. We do
           not use client or end-user data to train models for anyone else.
         </p>
+        <p>
+          If a client adds their own Claude key to build workflows, what they type there, their
+          workflow names and the workflows they use are sent to Anthropic under the client's own
+          Anthropic account. Customer conversations are not sent.
+        </p>
       </LegalSection>
 
       <LegalSection heading="Who we share data with">
