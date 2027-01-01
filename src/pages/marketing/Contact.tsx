@@ -1,11 +1,11 @@
-import { BookOpen, Check, Link, Mail, MessageCircle } from "@keenvector/kvcl";
+import { BookOpen, Check, Link, Mail, MessageCircle, Phone } from "@keenvector/kvcl";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Seo } from "../../components/Seo";
 import { PageHero } from "../../components/site/PageHero";
 import { Btn, Display, Eyebrow, Lead, Wrap } from "../../components/site/ui";
 import { submitContact, type ContactResult } from "../../services/api/contact";
-import { directContacts, site, whatsappUrl } from "../../config/site";
+import { directContacts, phoneUrl, site, whatsappUrl } from "../../config/site";
 import { env } from "../../config/env";
 
 interface FormState {
@@ -70,6 +70,7 @@ export function Contact() {
 
   const side: [typeof Mail, string, string, string][] = [
     [MessageCircle, "WhatsApp us", site.whatsappDisplay, whatsappUrl],
+    [Phone, "Call us", site.whatsappDisplay, phoneUrl],
     [Mail, "Email", site.supportEmail, `mailto:${site.supportEmail}`],
     ...directContacts.map((c) => [Mail, c.label, c.email, `mailto:${c.email}`] as [typeof Mail, string, string, string]),
   ];

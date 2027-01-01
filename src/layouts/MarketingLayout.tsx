@@ -1,11 +1,11 @@
-import { Link, Menu, MessageCircle, NavLink, Outlet, X, useLocation } from "@keenvector/kvcl";
+import { Link, Menu, MessageCircle, NavLink, Outlet, Phone, X, useLocation } from "@keenvector/kvcl";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { env } from "../config/env";
 import { Logo } from "../components/Logo";
 import { Cursor } from "../components/site/Cursor";
 import { Btn, Wrap } from "../components/site/ui";
-import { footerLinks, marketingNav, site, whatsappUrl } from "../config/site";
+import { footerLinks, marketingNav, phoneUrl, site, whatsappUrl } from "../config/site";
 
 // 2026-12-19 redesign: plain white bar (hairline once scrolled), dark ink footer.
 
@@ -85,6 +85,9 @@ function Footer() {
             <a href={`mailto:${site.supportEmail}`} className="mt-4 block text-[15px] text-[rgba(226,232,255,.75)] no-underline hover:text-white">{site.supportEmail}</a>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-1.5 flex items-center gap-1.5 text-[15px] text-[rgba(226,232,255,.75)] no-underline hover:text-white">
               <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp {site.whatsappDisplay}
+            </a>
+            <a href={phoneUrl} className="mt-1.5 flex items-center gap-1.5 text-[15px] text-[rgba(226,232,255,.75)] no-underline hover:text-white">
+              <Phone className="h-4 w-4" aria-hidden /> Call {site.whatsappDisplay}
             </a>
           </div>
           <div className="flex flex-wrap gap-12 text-[15px] text-[rgba(226,232,255,.75)]">
