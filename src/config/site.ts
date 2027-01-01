@@ -18,6 +18,8 @@ export const site = {
   },
 } as const;
 
+/** Same number as WhatsApp, for a normal phone call. */
+export const phoneUrl = `tel:+${site.whatsappNumber}`;
 export const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("Hi KeenVector, I'd like to know more.")}`;
 
 export const directContacts = [
