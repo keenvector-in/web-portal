@@ -2,7 +2,13 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Code2, ShieldCheck, Zap } from "@keenvector/kvcl";
 import { whatsappUrl } from "../../config/site";
-import { AssistantMock, ChatPhone, IgPostPhone, InboxMock, LeadsMock, RulesMock, SITE_THEMES, TemplatesMock, THREADS, WebsiteMock } from "./mocks";
+import { FlowLive } from "./live/FlowLive";
+import { InboxLive } from "./live/InboxLive";
+import { PeopleLive } from "./live/PeopleLive";
+import { TemplatesLive } from "./live/TemplatesLive";
+import { useSteps } from "./live/useSteps";
+import { AssistantMock, ChatPhone, IgPostPhone, RulesMock, SITE_THEMES, WebsiteMock } from "./mocks";
+import { HeroScene } from "./hero/HeroScene";
 import { C } from "./tokens";
 import { Badge, BrowserFrame, Btn, CHANNEL, ChannelDot, Check16, Display, Eyebrow, Lead, PhoneFrame, Scaled, SectionHead, Wrap, type Channel } from "./ui";
 
@@ -18,8 +24,8 @@ const pad = "py-20 md:py-32";
 /* hero */
 export function Hero() {
   return (
-    <section className="bg-white pb-[72px] pt-28 md:pb-24 md:pt-32">
-      <Wrap className="grid items-center gap-14 md:grid-cols-[1.1fr_.9fr] md:gap-16">
+    <section className="overflow-x-clip bg-white pb-[72px] pt-28 md:pb-24 md:pt-32">
+      <Wrap className="grid items-center gap-14 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
         <div>
           <Display as="h1" size="xl" className="!text-[clamp(44px,min(7.4vw,11vh),112px)] !leading-[0.95]">Stop losing customers in your DMs.</Display>
           <Lead className="mt-6">Every customer conversation from WhatsApp, Instagram, website chat and email in one inbox, with an AI assistant that answers when you can't.</Lead>
@@ -29,19 +35,7 @@ export function Hero() {
           </div>
           <p className="mt-8 max-w-[560px] text-[15px] leading-relaxed text-kv-muted">Sign up with Google or Facebook. Auto-replies on Instagram and WhatsApp. KeenVector is a Meta Tech Provider.</p>
         </div>
-        <div className="rounded-[18px] border border-kv-line bg-white p-2" aria-label="Example inbox">
-          <div className="px-3 pb-2 pt-2.5 text-[15px] font-bold">Inbox</div>
-          {THREADS.slice(0, 5).map((t) => (
-            <div key={t.who} className="flex items-center gap-3 border-t border-kv-line px-3 py-[11px]">
-              <ChannelDot ch={t.ch} size={32} />
-              <div className="min-w-0 flex-1">
-                <div className="flex justify-between gap-2"><b className="text-[14.5px]">{t.who}</b><span className="text-[12.5px] tabular-nums text-kv-muted">{t.time}</span></div>
-                <div className="truncate text-sm text-kv-muted">{t.last}</div>
-              </div>
-              {t.unread ? <span aria-label="Unread" className="h-2 w-2 shrink-0 rounded-full bg-kv-brand" /> : null}
-            </div>
-          ))}
-        </div>
+        <div className="relative lg:self-stretch"><HeroScene name="inbox" className="lg:-left-10 lg:w-[calc(100%+64px+max(0px,50vw-620px))] lg:max-w-[760px]" /></div>
       </Wrap>
     </section>
   );
@@ -63,11 +57,11 @@ export function Channels() {
 }
 
 /* product story */
-const CHAPTERS: { id: string; eyebrow: string; title: string; text: string; url: string; screen: ReactNode }[] = [
-  { id: "inbox", eyebrow: "One inbox", title: "WhatsApp, Instagram, website chat and email, side by side.", text: "Anyone on your team replies from the browser. No more passing one phone around, no more lost DMs.", url: "KeenVector · Inbox", screen: <InboxMock /> },
+const CHAPTERS: { id: string; eyebrow: string; title: string; text: string; url: string; screen?: ReactNode; live?: ReactNode }[] = [
+  { id: "inbox", eyebrow: "One inbox", title: "WhatsApp, Instagram, website chat and email, side by side.", text: "Anyone on your team replies from the browser. No more passing one phone around, no more lost DMs.", url: "KeenVector · Inbox", live: <InboxLive /> },
   { id: "ai", eyebrow: "AI assistant", title: "Answers at 11 pm, from your own documents.", text: "Train it on your fees, timings and FAQs. It answers on your website chat and saves the visitor as a lead.", url: "sites.keenvector.in/sunrise-dental", screen: <AssistantMock /> },
-  { id: "leads", eyebrow: "Leads and contacts", title: "Every enquiry in one list, not in screenshots.", text: "Website forms, chats and DMs land in one place. One contact per person across every channel. Export to CSV any time.", url: "KeenVector · Leads", screen: <LeadsMock /> },
-  { id: "templates", eyebrow: "WhatsApp templates", title: "Submit for approval, watch it turn green.", text: "Write a template, submit it to Meta from the console, and see the status update in place.", url: "KeenVector · Templates", screen: <TemplatesMock /> },
+  { id: "leads", eyebrow: "Leads and contacts", title: "Every enquiry in one list, not in screenshots.", text: "Website forms, chats and DMs land in one place. One contact per person across every channel. Export to CSV any time.", url: "KeenVector · Leads", live: <PeopleLive /> },
+  { id: "templates", eyebrow: "WhatsApp templates", title: "Submit for approval, watch it turn green.", text: "Write a template, submit it to Meta from the console, and see the status update in place.", url: "KeenVector · Templates", live: <TemplatesLive /> },
 ];
 export function ProductStory() {
   return (
@@ -81,7 +75,7 @@ export function ProductStory() {
               <Display size="md" as="h3">{c.title}</Display>
               <Lead className="mt-4 !text-base md:!text-[17px]">{c.text}</Lead>
             </div>
-            <BrowserFrame url={c.url}><Scaled w={1200} h={760}>{c.screen}</Scaled></BrowserFrame>
+            {c.live ?? <BrowserFrame url={c.url}><Scaled w={1200} h={760}>{c.screen}</Scaled></BrowserFrame>}
           </div>
         ))}
       </Wrap>
@@ -90,48 +84,12 @@ export function ProductStory() {
 }
 
 /* flow diagram */
-const IN: { ch: Channel; y: number }[] = [{ ch: "whatsapp", y: 70 }, { ch: "instagram", y: 170 }, { ch: "web", y: 270 }, { ch: "email", y: 370 }];
-const OUT = [
-  { y: 100, t: "Assistant answers", s: "website chat, from your documents" },
-  { y: 220, t: "Your team replies", s: "from the browser, on the same channel" },
-  { y: 340, t: "Contact and lead saved", s: "one record per person" },
-];
-const HUB = { x: 500, y: 220 };
-const FONT_BODY = "'Schibsted Grotesk', system-ui, sans-serif";
 export function Flow() {
-  const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2} ${y2}`;
   return (
     <section className={`${DARK} ${pad}`}>
       <Wrap>
         <SectionHead light title="Every message lands in one place." text="Customers write wherever they like. You see one conversation per person, and nothing slips through." />
-        <svg viewBox="0 0 1000 440" role="img" aria-label="Messages from WhatsApp, Instagram, website chat and email flow into one KeenVector inbox, where the assistant answers, your team replies and the contact is saved" className="hidden h-auto w-full overflow-visible md:block">
-          {IN.map((n) => <path key={n.ch} d={curve(205, n.y, HUB.x - 70, HUB.y)} fill="none" stroke={C.indigo} strokeWidth={2.5} opacity={0.9} />)}
-          {OUT.map((n) => <path key={n.t} d={curve(HUB.x + 70, HUB.y, 735, n.y)} fill="none" stroke={C.teal} strokeWidth={2.5} />)}
-          {IN.map((n) => (
-            <g key={n.ch}>
-              <rect x={20} y={n.y - 30} width={185} height={60} rx={16} fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)" />
-              <circle cx={52} cy={n.y} r={15} fill={CHANNEL[n.ch].color} />
-              <text x={78} y={n.y + 5} fill="#fff" fontSize={16} fontWeight={600} fontFamily={FONT_BODY}>{CHANNEL[n.ch].label}</text>
-            </g>
-          ))}
-          <rect x={HUB.x - 70} y={HUB.y - 70} width={140} height={140} rx={34} fill={C.ink2} stroke={C.indigo} strokeWidth={2} />
-          <image href="/brand/logo-mark.svg" x={HUB.x - 26} y={HUB.y - 44} width={52} height={52} />
-          <text x={HUB.x} y={HUB.y + 36} textAnchor="middle" fill="#fff" fontSize={15} fontWeight={650} fontFamily={FONT_BODY}>One inbox</text>
-          {OUT.map((n) => (
-            <g key={n.t}>
-              <rect x={735} y={n.y - 36} width={250} height={72} rx={16} fill="rgba(255,255,255,.05)" stroke="rgba(27,138,75,.5)" />
-              <text x={757} y={n.y - 5} fill="#fff" fontSize={16} fontWeight={650} fontFamily={FONT_BODY}>{n.t}</text>
-              <text x={757} y={n.y + 18} fill="rgba(226,232,255,.6)" fontSize={13} fontFamily={FONT_BODY}>{n.s}</text>
-            </g>
-          ))}
-        </svg>
-        <div className="grid gap-3 md:hidden">
-          <div className="flex flex-wrap gap-2">{IN.map((n) => <span key={n.ch} className="flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-sm font-semibold"><ChannelDot ch={n.ch} size={20} />{CHANNEL[n.ch].label}</span>)}</div>
-          <span className="mx-auto h-8 w-0.5 bg-kv-brand" />
-          <span className="mx-auto flex items-center gap-3 rounded-[18px] border border-kv-brand/60 bg-kv-ink-2 px-6 py-4 font-semibold"><img src="/brand/logo-mark.svg" alt="" className="w-[30px]" />One inbox</span>
-          <span className="mx-auto h-8 w-0.5 bg-kv-ok" />
-          {OUT.map((n) => <div key={n.t} className="rounded-[14px] border border-kv-ok/50 px-4 py-3"><b>{n.t}</b><div className="text-sm text-[rgba(226,232,255,.6)]">{n.s}</div></div>)}
-        </div>
+        <FlowLive />
       </Wrap>
     </section>
   );
@@ -140,41 +98,58 @@ export function Flow() {
 /* auto-replies */
 // Built in workflow-engine: comment_received, incoming_message, reply_comment, private_reply,
 // reply, ask_ai_agent, plus the reply-loop guard. The general workflow builder stays out of copy.
-const AUTO: { id: string; ch: Channel; tab: string; title: string; text: string; phone: ReactNode }[] = [
-  { id: "comments", ch: "instagram", tab: "Instagram comments", title: "Reply under the post, then in their DMs.", text: 'Someone comments "price?". KeenVector answers publicly under the comment and sends them a private DM with the details, in seconds.', phone: <IgPostPhone /> },
-  { id: "dms", ch: "instagram", tab: "Instagram DMs", title: "Greet every new DM straight away.", text: 'Reply to keywords like "price" or "shipping" with your own message, or let the AI assistant answer from your documents.', phone: <ChatPhone biz="kavya.organics" ch="instagram" msgs={[{ t: "Hi! Is the groundnut oil cold-pressed?" }, { me: true, t: "Hi Rohan 👋 Yes, wood-pressed in small batches. Want the price list?" }, { t: "Yes please" }, { me: true, t: "1 L ₹449 · 5 L ₹2,099. Order here: kavya.in/oil" }]} /> },
-  { id: "whatsapp", ch: "whatsapp", tab: "WhatsApp", title: "Answer WhatsApp while the shop is shut.", text: "Keyword replies for the questions you get every day. Anything else goes to the AI assistant, or waits in the inbox for your team.", phone: <ChatPhone biz="Kavya Organics" ch="whatsapp" msgs={[{ t: "Do you deliver on Sunday?" }, { me: true, t: "Yes! Sunday 9 am to 1 pm in Pune. Shall I book a slot for you?" }, { t: "Yes, 10 am" }]} /> },
+// `ms` is how long each step stays; `beat` says how far along the phone and the rule below it are.
+type Beat = { shown: number; typing?: boolean; lit: number };
+const AUTO: { id: string; ch: Channel; tab: string; title: string; text: string; time: string; ms: number[]; beats: Beat[]; phone: (b: Beat) => ReactNode }[] = [
+  { id: "comments", ch: "instagram", tab: "Instagram comments", title: "Reply under the post, then in their DMs.", text: 'Someone comments "price?". KeenVector answers publicly under the comment and sends them a private DM with the details, in seconds.', time: "2:04 am",
+    ms: [900, 1300, 1300, 3600], beats: [{ shown: 0, lit: 0 }, { shown: 1, lit: 1 }, { shown: 2, lit: 2 }, { shown: 3, lit: 3 }], phone: (b) => <IgPostPhone shown={b.shown} /> },
+  { id: "dms", ch: "instagram", tab: "Instagram DMs", title: "Greet every new DM straight away.", text: 'Reply to keywords like "price" or "shipping" with your own message, or let the AI assistant answer from your documents.', time: "2:11 am",
+    ms: [900, 1100, 1700, 1100, 1100, 3200], beats: [{ shown: 1, lit: 1 }, { shown: 1, typing: true, lit: 1 }, { shown: 2, lit: 2 }, { shown: 3, lit: 2 }, { shown: 3, typing: true, lit: 2 }, { shown: 4, lit: 2 }],
+    phone: (b) => <ChatPhone {...b} biz="kavya.organics" ch="instagram" msgs={[{ t: "Hi! Is the groundnut oil cold-pressed?" }, { me: true, t: "Hi Rohan 👋 Yes, wood-pressed in small batches. Want the price list?" }, { t: "Yes please" }, { me: true, t: "1 L ₹449 · 5 L ₹2,099. Order here: kavya.in/oil" }]} /> },
+  { id: "whatsapp", ch: "whatsapp", tab: "WhatsApp", title: "Answer WhatsApp while the shop is shut.", text: "Keyword replies for the questions you get every day. Anything else goes to the AI assistant, or waits in the inbox for your team.", time: "2:26 am",
+    ms: [1000, 1400, 1900, 3200], beats: [{ shown: 1, lit: 1 }, { shown: 1, typing: true, lit: 2 }, { shown: 2, lit: 3 }, { shown: 3, lit: 3 }],
+    phone: (b) => <ChatPhone {...b} biz="Kavya Organics" ch="whatsapp" msgs={[{ t: "Do you deliver on Sunday?" }, { me: true, t: "Yes! Sunday 9 am to 1 pm in Pune. Shall I book a slot for you?" }, { t: "Yes, 10 am" }]} /> },
 ];
 export function AutoReplies({ dark }: { dark?: boolean }) {
   const [k, setK] = useState(0);
+  const [picked, setPicked] = useState(false); // after a click, stay on that channel and replay it
   const a = AUTO[k];
+  const { ref, step, setStep } = useSteps(a.ms, { onEnd: () => { if (!picked) setK((n) => (n + 1) % AUTO.length); } });
+  const beat = a.beats[Math.min(step, a.beats.length - 1)];
+  const pick = (i: number) => { setK(i); setPicked(true); setStep(0); };
+  const sent = a.id === "comments" ? beat.shown >= 2 : !beat.typing && beat.shown >= 2;
   return (
     <section id="auto-replies" className={`scroll-mt-36 ${dark ? DARK : "bg-white"} ${pad}`}>
       <Wrap>
         <SectionHead light={dark} title="Answer every DM and comment, even at 2 am." text="Set a reply once. KeenVector sends it on Instagram comments, Instagram DMs and WhatsApp the moment a message arrives." />
+        <div ref={ref}>
         <div className="grid items-center gap-10 md:grid-cols-[1fr_340px] md:gap-16">
           <div role="tablist" aria-label="Auto-reply channels" className="grid gap-3">
             {AUTO.map((t, i) => (
-              <button key={t.id} type="button" role="tab" aria-selected={i === k} onClick={() => setK(i)} className={`relative rounded-[20px] border p-5 text-left md:p-6 ${dark ? "border-white/10 text-white hover:border-white/25" : "border-kv-line text-kv-ink hover:border-[#C7D2FE]"}`}>
+              <button key={t.id} type="button" role="tab" aria-selected={i === k} data-cursor={i === k ? undefined : "Play"} onClick={() => pick(i)} className={`relative rounded-[20px] border p-5 text-left md:p-6 ${dark ? "border-white/10 text-white hover:border-white/25" : "border-kv-line text-kv-ink hover:border-[#C7D2FE]"}`}>
                 {i === k ? <motion.span layoutId="ar-active" transition={{ type: "spring", stiffness: 380, damping: 34 }} className={`absolute -inset-px rounded-[20px] border-2 border-kv-brand ${dark ? "bg-kv-brand/[0.12]" : "bg-kv-brand-soft"}`} /> : null}
                 <span className="relative block">
                   <span className="mb-2 flex items-center gap-2.5"><ChannelDot ch={t.ch} size={26} /><span className="text-[12.5px] opacity-70">{t.tab}</span></span>
                   <span className="block font-display text-[21px] font-semibold leading-tight tracking-[-0.03em] md:text-2xl">{t.title}</span>
-                  <span className={`mt-2 block text-[15.5px] leading-relaxed ${dark ? "text-[rgba(226,232,255,.7)]" : "text-kv-muted"}`}>{t.text}</span>
+                  <span className={`mt-2 text-[15.5px] leading-relaxed ${i === k ? "block min-h-[126px] md:min-h-0" : "hidden md:block"} ${dark ? "text-[rgba(226,232,255,.7)]" : "text-kv-muted"}`}>{t.text}</span>
                 </span>
               </button>
             ))}
           </div>
-          <div className="relative mx-auto w-full max-w-[300px]">
+          <div className="relative mx-auto mt-8 w-full max-w-[300px]">
             <PhoneFrame>
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={a.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>{a.phone}</motion.div>
+                <motion.div key={a.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>{a.phone(beat)}</motion.div>
               </AnimatePresence>
             </PhoneFrame>
-            <span className="absolute -right-1 top-[42%] flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-[13px] font-semibold text-kv-ink shadow-[0_2px_8px_rgba(18,19,23,.10)] md:-right-9"><Zap size={15} color={C.indigo} /> Sent automatically</span>
+<span className="absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-kv-ink px-3 py-1.5 text-[13px] font-semibold text-white">{a.time}, shop closed</span>
+            <AnimatePresence>
+              {sent ? <motion.span initial={{ opacity: 0, scale: 0.8, x: 12 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ type: "spring", stiffness: 420, damping: 24 }} className="absolute -right-1 top-[42%] flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-[13px] font-semibold text-kv-ink shadow-[0_2px_8px_rgba(18,19,23,.10)] md:-right-9"><Zap size={15} color={C.indigo} /> Sent automatically</motion.span> : null}
+            </AnimatePresence>
           </div>
         </div>
-        <div className="mt-16 md:mt-24"><BrowserFrame url="KeenVector · Auto-replies"><Scaled w={1200} h={760}><RulesMock /></Scaled></BrowserFrame></div>
+        <div className="mt-16 md:mt-24"><BrowserFrame url="KeenVector · Auto-replies"><Scaled w={1200} h={760}><RulesMock open={k} lit={beat.lit} /></Scaled></BrowserFrame></div>
+        </div>
         <div className="mt-6 flex flex-wrap gap-3 text-[14.5px] md:gap-8">
           {["Reply by keyword, or on any post", "Hand anything else to the AI assistant", "Stops by itself if another bot keeps answering back"].map((t) => <Check16 key={t} light={dark}>{t}</Check16>)}
         </div>

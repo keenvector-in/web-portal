@@ -2,10 +2,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { Route, Routes, useLocation } from "@keenvector/kvcl";
 import { useEffect } from "react";
 import { env } from "./config/env";
-import { AuthLayout } from "./layouts/AuthLayout";
 import { MarketingLayout } from "./layouts/MarketingLayout";
-import { ForgotPassword } from "./pages/auth/ForgotPassword";
-import { Login } from "./pages/auth/Login";
 import { AcceptableUse } from "./pages/legal/AcceptableUse";
 import { DataDeletion } from "./pages/legal/DataDeletion";
 import { Privacy } from "./pages/legal/Privacy";
@@ -19,17 +16,16 @@ import { Pricing } from "./pages/marketing/Pricing";
 import { NotFound } from "./pages/NotFound";
 import { Ppt } from "./ppt/Ppt";
 
-// The old logged-in product shell had no login guard (S-10). That surface lives in
-// business-admin-portal now, so its paths hand off there (its ProtectedRoute
-// does the auth); with no portal configured they are simply not found.
-const LEGACY_PRODUCT_PATHS = ["/onboarding", "/dashboard", "/inbox", "/contacts", "/templates", "/analytics", "/settings/*"];
+// Log in, password reset and the product itself live in the tenant app (app.keenvector.in). These
+// paths stay here only as links to the same path there; its ProtectedRoute does the auth.
+const APP_PATHS = ["/login", "/forgot-password", "/onboarding", "/dashboard", "/inbox", "/contacts", "/templates", "/analytics", "/settings/*"];
 
-function ToBusinessAdmin() {
-  const { pathname } = useLocation();
+function ToApp() {
+  const { pathname, search } = useLocation();
   useEffect(() => {
-    if (env.businessAdminBaseUrl) window.location.replace(`${env.businessAdminBaseUrl}${pathname}`);
-  }, [pathname]);
-  return env.businessAdminBaseUrl ? null : <NotFound />;
+    window.location.replace(`${env.businessAdminBaseUrl}${pathname}${search}`);
+  }, [pathname, search]);
+  return null;
 }
 
 // Sign-up lives in the tenant app, which provisions the workspace; this site
@@ -72,14 +68,9 @@ function App() {
         {/* Full-screen product tour: no site menu or footer. */}
         <Route path="/ppt" element={<Ppt />} />
 
-        <Route element={<AuthLayout />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<ToSignup />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-        </Route>
-
-        {LEGACY_PRODUCT_PATHS.map((path) => (
-          <Route key={path} path={path} element={<ToBusinessAdmin />} />
+        <Route path="/register" element={<ToSignup />} />
+        {APP_PATHS.map((path) => (
+          <Route key={path} path={path} element={<ToApp />} />
         ))}
 
         <Route path="*" element={<NotFound />} />

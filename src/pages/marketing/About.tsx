@@ -2,7 +2,7 @@ import { Clock, HeartHandshake, ShieldCheck } from "@keenvector/kvcl";
 import { Seo } from "../../components/Seo";
 import { PageHero } from "../../components/site/PageHero";
 import { FinalCta, TechProvider } from "../../components/site/sections";
-import { Badge, Display, SectionHead, Wrap } from "../../components/site/ui";
+import { Badge, SectionHead, Wrap } from "../../components/site/ui";
 import { site } from "../../config/site";
 
 const PRINCIPLES = [
@@ -16,10 +16,10 @@ export function About() {
   return (
     <>
       <Seo title="About" description="What KeenVector is, the problem it solves, and how to reach us." />
-      <PageHero lines={["Every customer", "gets an answer."]} text="KeenVector is a business communication platform: one inbox for the conversations your customers already start on WhatsApp, Instagram, your website and email." />
-      <section className="py-20 md:py-32">
+      <PageHero scene="gather" lines={["Every customer", "gets an answer."]} text="KeenVector is a business communication platform: one inbox for the conversations your customers already start on WhatsApp, Instagram, your website and email." />
+      <section className="py-16 md:py-24">
         <Wrap>
-          <Display size="lg" className="max-w-[1050px]">Small businesses lose customers in unread DMs, missed WhatsApps and one phone passed around the shop. We are building one place to answer all of them, quickly and honestly.</Display>
+          <p className="m-0 max-w-[760px] text-xl font-medium leading-normal tracking-[-0.01em] text-kv-ink md:text-[28px] md:leading-[1.4]">Small businesses lose customers in unread DMs, missed WhatsApps and one phone passed around the shop. We are building one place to answer all of them, quickly and honestly.</p>
         </Wrap>
       </section>
       <section className="pb-20 md:pb-32">

@@ -31,8 +31,8 @@ export const GRAD = '#4346EF'
 export const GRAD_TEXT = {} as const
 
 export const FONT = {
-  display: "'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
-  body: "'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  display: "'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  body: "'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
   // code samples only
   mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 } as const

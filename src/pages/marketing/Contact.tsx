@@ -77,7 +77,7 @@ export function Contact() {
   return (
     <>
       <Seo title="Contact" description={`Get in touch with the ${site.name} team.`} />
-      <PageHero lines={["Talk to a person,", "not a ticket queue."]} text="Questions about the product, pricing or connecting WhatsApp? Write to us here or message us on WhatsApp." />
+      <PageHero scene="reply" lines={["Talk to a person,", "not a ticket queue."]} text="Questions about the product, pricing or connecting WhatsApp? Write to us here or message us on WhatsApp." />
       <section className="py-16 md:py-24">
         <Wrap className="grid items-start gap-10 md:grid-cols-[1.3fr_.7fr] md:gap-12">
           <div className="min-h-[460px] rounded-[28px] bg-white p-6 shadow-[0_1px_2px_rgba(18,19,23,.06)] md:p-10">
