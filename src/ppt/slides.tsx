@@ -255,7 +255,7 @@ export function useSlides(): Slide[] {
     { id: "problem", name: "The problem", body: () => <Scattered key={tradeId} trade={trade} /> },
     {
       id: "flow", name: "Where messages go", tone: "dark",
-      body: () => <><div className="dk-head"><h2>Every message lands in one place.</h2><p>It gets an answer, and the person is saved.</p></div><FlowLive /></>,
+      body: () => <><div className="dk-head"><h2>Every message lands in one place.</h2><p>It gets an answer, and the person is saved.</p></div>{/* never taller than the slide */}<div className="w-full md:max-w-[calc((100vh-300px)*2.27)]"><FlowLive /></div></>,
     },
     { id: "inbox", name: "One inbox", body: () => <Inbox key={tradeId} trade={trade} /> },
     {
