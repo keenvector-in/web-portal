@@ -19,7 +19,7 @@
     "motion": "^12",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.3",
+    "react-router-dom": "^7.18.5",
     "three": "^0.188.0"
   },
   "devDependencies": {
@@ -32,6 +32,14 @@
     "oxlint": "^1.79.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",
-    "vite": "^8.2.2"
+    "vite": "^8.2.5"
+  },
+  "resolutions": {
+    "@vitest/browser": "^4.1.12",
+    "@vitest/browser-playwright": "^4.1.12",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/mocker": "^4.1.12",
+    "glob": "^15.0.14",
+    "minimatch": "^11.0.8"
   }
 }
