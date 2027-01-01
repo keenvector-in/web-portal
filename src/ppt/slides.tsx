@@ -1,4 +1,8 @@
 import { useState, type CSSProperties, type FormEvent } from "react";
+import { HeroScene, type SceneName } from "../components/site/hero/HeroScene";
+import { FlowLive } from "../components/site/live/FlowLive";
+import { PeopleLive } from "../components/site/live/PeopleLive";
+import { TemplatesLive } from "../components/site/live/TemplatesLive";
 import { site, whatsappUrl } from "../config/site";
 import { Connectors, Webhooks } from "./connect";
 import { TRADES, type Trade } from "./data";
@@ -9,6 +13,15 @@ import type { Slide } from "./Deck";
 
 // KeenVector's /ppt slides. Claims follow kb/08-market/problems-and-positioning.md. How replies are
 // set up stays out of the deck (owner, 2026-12-26): say the AI agent replies from your business details.
+
+/** One of the website's 3D scenes on a white card. It is on the page only while its slide is open. */
+function Scene({ name, active }: { name: SceneName; active: boolean }) {
+  return (
+    <div className="dk-card dk-pad" style={{ background: "#fff" }}>
+      <div className="relative lg:h-[clamp(320px,calc(100vh-300px),560px)]">{active ? <HeroScene name={name} className="lg:left-0 lg:w-full" /> : null}</div>
+    </div>
+  );
+}
 
 const SPOTS = [["0%", "2%", "-4deg"], ["38%", "12%", "3deg"], ["6%", "32%", "2deg"], ["34%", "46%", "-3deg"], ["2%", "64%", "-2deg"], ["37%", "80%", "4deg"]];
 function Scattered({ trade }: { trade: Trade }) {
@@ -205,10 +218,10 @@ const TILES: Tile[] = [
   { t: "Playground", s: "Try questions in private, and save the answers you like as examples for the agent.", to: "teach" },
   { t: "Instagram comments", s: "People who comment get a public reply and the details in their DMs.", to: "everywhere" },
   { t: "Leads", s: "Every chat, DM and website form saved in one list your team can call from.", to: "leads" },
-  { t: "Contacts", s: "One record per person across every channel. Download the list as CSV any time.", to: "leads" },
+  { t: "Contacts", s: "One record per person across every channel. Download the list as CSV any time.", to: "contacts" },
   { t: "Campaigns", s: "Message the contacts you choose on WhatsApp or Instagram through the official APIs.", to: "campaigns" },
   { t: "Scheduled campaigns", s: "Pick a start time, or the time by which everyone should have the message.", to: "campaigns" },
-  { t: "WhatsApp templates", s: "Write a template, submit it to Meta and watch its status, all in one screen.", to: "campaigns" },
+  { t: "WhatsApp templates", s: "Write a template, submit it to Meta and watch its status, all in one screen.", to: "templates" },
   { t: "Website builder", s: "A site in your name and colour, with your AI agent and an enquiry form built in.", to: "website" },
   { t: "Business email", s: "Send email from your own domain, signed so that it is trusted, with bounces handled." },
   { t: "Meta Tech Provider", s: "Connect WhatsApp and Instagram yourself, through Meta's own signup. No reseller in between, and the accounts stay in your name.", to: "tech-provider" },
@@ -229,17 +242,21 @@ export function useSlides(): Slide[] {
   return [
     {
       id: "start", name: "Start", tone: "dark",
-      body: ({ go }) => (
+      body: ({ go, active }) => (
         <div className="dk-2">
           <div className="dk-stack">
             <div className="dk-head"><h1>Every customer answered, even at 2 am.</h1><p>See what KeenVector does for a business like yours. Type your name and try it as you go.</p></div>
             <CoverForm name={name} setName={setName} placeholder={trade.name} trades={TRADES} trade={tradeId} setTrade={setTrade} onStart={() => go("problem")} />
           </div>
-          <Chat key={tradeId} title={business} sub="2:04 am" msgs={[{ t: trade.asked }, { me: true, t: trade.answered }, { t: "That was quick. Yes please!" }]} />
+          <Scene name="inbox" active={active} />
         </div>
       ),
     },
     { id: "problem", name: "The problem", body: () => <Scattered key={tradeId} trade={trade} /> },
+    {
+      id: "flow", name: "Where messages go", tone: "dark",
+      body: () => <><div className="dk-head"><h2>Every message lands in one place.</h2><p>It gets an answer, and the person is saved.</p></div><FlowLive /></>,
+    },
     { id: "inbox", name: "One inbox", body: () => <Inbox key={tradeId} trade={trade} /> },
     {
       id: "agent", name: "AI agent", tone: "dark",
@@ -255,6 +272,14 @@ export function useSlides(): Slide[] {
     { id: "everywhere", name: "On every channel", body: () => <Everywhere trade={trade} business={business} /> },
     { id: "tech-provider", name: "Meta Tech Provider", body: () => <Provider /> },
     { id: "leads", name: "Leads and contacts", body: () => <Leads /> },
+    {
+      id: "contacts", name: "One person, one record",
+      body: () => <div className="dk-2"><div className="dk-head"><h2>The whole conversation, whichever channel they used.</h2><p>A new lead lands in the list. Open the contact to read everything that person wrote.</p></div><PeopleLive /></div>,
+    },
+    {
+      id: "templates", name: "WhatsApp templates",
+      body: () => <div className="dk-2"><div className="dk-head"><h2>Submit for approval, watch it turn green.</h2><p>Write a template, submit it to Meta from the console, and see the status update in place.</p></div><TemplatesLive /></div>,
+    },
     { id: "campaigns", name: "Campaigns", body: () => <Campaigns business={business} /> },
     { id: "website", name: "Your website", body: () => <Website business={name || trade.name} trade={trade} setName={setName} /> },
     { id: "connectors", name: "Connectors", body: () => <Connectors business={business} /> },
@@ -274,8 +299,9 @@ export function useSlides(): Slide[] {
     },
     {
       id: "begin", name: "Get started", tone: "dark",
-      body: ({ go }) => (
-        <>
+      body: ({ go, active }) => (
+        <div className="dk-2">
+          <div className="dk-stack">
           <div className="dk-head"><h2>{name.trim() ? `${name.trim()} could answer its next customer today.` : "Answer your next customer today."}</h2><p>Sign up with Google or Facebook, connect your channels and add your business details. Or let us show you on a call.</p></div>
           <div className="dk-row">
             <a className="dk-btn dk-big" href="/register">Get started</a>
@@ -283,7 +309,9 @@ export function useSlides(): Slide[] {
             <button type="button" className="dk-btn dk-big dk-quiet" onClick={() => go("start")}>Start over</button>
           </div>
           <p className="dk-lead">{site.whatsappDisplay} · {site.supportEmail}</p>
-        </>
+          </div>
+          <Scene name="reply" active={active} />
+        </div>
       ),
     },
   ];
