@@ -20,7 +20,7 @@ Public marketing site for KeenVector (a WhatsApp Business Platform CPaaS), built
 
 ## Product role map
 
-Across the KeenVector frontends, `/login` is the entry point that routes a user into one of the role-specific apps:
+Across the KeenVector frontends, `/login`, `/forgot-password` and `/register` redirect to the tenant app (app.keenvector.in), which owns sign-in:
 - **Public website** (this repo) — logged-out marketing site.
 - **Business admin** (`business-admin-portal`) — a tenant's own onboarding, admin/team, and integrations.
 - **Super admin** (`super-admin-portal`) — KeenVector staff, cross-tenant.

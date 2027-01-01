@@ -51,7 +51,7 @@ export function Pricing() {
   return (
     <>
       <Seo title="Pricing" description="Plans priced by monthly active contacts. Every plan includes the shared inbox for WhatsApp, Instagram, website chat and email." />
-      <PageHero lines={["Pay for the people", "you talk to."]} text="Plans are priced by monthly active contacts. Every plan includes the shared inbox for all four live channels.">
+      <PageHero scene="stack" value={tier} lines={["Pay for the people", "you talk to."]} text="Plans are priced by monthly active contacts. Every plan includes the shared inbox for all four live channels.">
         <Segmented id="pr-cycle" label="Billing cycle" value={cycle} onChange={setCycle} options={[["annual", <>Yearly <span className={cycle === "annual" ? "" : "text-kv-ok"}>−{ANNUAL_DISCOUNT * 100}%</span></>], ["monthly", "Monthly"]]} />
       </PageHero>
       <section className="py-16 md:py-24">

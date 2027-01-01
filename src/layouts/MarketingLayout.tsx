@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { env } from "../config/env";
 import { Logo } from "../components/Logo";
+import { Cursor } from "../components/site/Cursor";
 import { Btn, Wrap } from "../components/site/ui";
 import { footerLinks, marketingNav, site, whatsappUrl } from "../config/site";
 
@@ -135,8 +136,9 @@ export function MarketingLayout() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
-    <div className="flex min-h-screen flex-col bg-kv-ground text-kv-ink">
+    <div className="kv-site flex min-h-screen flex-col bg-kv-ground text-kv-ink">
       <a href="#main" className="absolute -left-[999px] focus:left-3 focus:top-3 focus:z-[99] focus:rounded-lg focus:bg-white focus:p-3">Skip to content</a>
+      <Cursor />
       <Navbar />
       <main id="main" className="flex-1">
         <Outlet />

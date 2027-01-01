@@ -40,8 +40,9 @@ export function Btn({ children, to, href, onClick, kind = "primary", small, type
   return <button type={type} onClick={onClick} disabled={disabled} className={cls}>{children}</button>;
 }
 
-/** Renders children at a fixed design size and scales them to the container's width, like a screenshot. */
-export function Scaled({ w, h, children }: { w: number; h: number; children: ReactNode }) {
+/** Renders children at a fixed design size and scales them to the container's width, like a screenshot.
+ * `live` is for the demos people can use: those stay readable to screen readers. */
+export function Scaled({ w, h, live, children }: { w: number; h: number; live?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [s, setS] = useState(0.5);
   useEffect(() => {
@@ -55,7 +56,7 @@ export function Scaled({ w, h, children }: { w: number; h: number; children: Rea
   }, [w]);
   return (
     <div ref={ref} className="relative w-full overflow-hidden" style={{ aspectRatio: `${w} / ${h}` }}>
-      <div className="absolute left-0 top-0 origin-top-left" style={{ width: w, height: h, transform: `scale(${s})` }} aria-hidden>{children}</div>
+      <div className="absolute left-0 top-0 origin-top-left" style={{ width: w, height: h, transform: `scale(${s})` }} aria-hidden={!live}>{children}</div>
     </div>
   );
 }

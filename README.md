@@ -55,7 +55,6 @@ src/
   layouts/       MarketingLayout, AuthLayout, DashboardLayout
   pages/
     marketing/   /, /features, /pricing, /about, /contact
-    auth/        /login, /register, /forgot-password
     legal/       /privacy, /terms, /acceptable-use, /data-deletion, /whatsapp
     dashboard/   /dashboard
     settings/    placeholder settings pages
